@@ -162,7 +162,7 @@ Après chaque modification du code poussée sur GitHub, Vercel redéploie automa
 |---|---|---|
 | **Logo** | `public/brand/` + `src/components/brand/Logo.tsx` | Déposez votre logo blanc (SVG ou PNG transparent) et renseignez `CUSTOM_LOGO_SRC = "/brand/votre-logo.svg"` |
 | **Photo d'accueil** | Admin → Paramètres → Photo d'accueil | Photo éditoriale paysage, 2400 px de large minimum |
-| **Produits provisoires** (Modèle 01 à 04) | Admin → Produits | Modifiez-les ou supprimez-les et créez vos vrais modèles (noms, descriptions, photos 4:5, couleurs, stocks) |
+| **Produits provisoires** (Modèle 01 à 04) | Admin → Produits | Modifiez-les ou supprimez-les et créez vos vrais modèles (noms, descriptions, photos carrées, couleurs, stocks) |
 | **Frais de livraison** | Admin → Paramètres | **1 000 FCFA est une valeur provisoire** |
 | **Texte de livraison** | Admin → Paramètres | Zones, délais réels |
 | **Téléphone, WhatsApp, e-mail, adresse** | Admin → Paramètres | Vides par défaut : non affichés tant qu'ils ne sont pas remplis |

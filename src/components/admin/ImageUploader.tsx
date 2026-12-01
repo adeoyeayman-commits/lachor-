@@ -70,7 +70,7 @@ export function ImageUploader({ images, onChange, folder, max = 12, error }: Pro
         <ul className="mb-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {images.map((src, i) => (
             <li key={src} className="border border-line">
-              <div className="relative aspect-[4/5] bg-surface">
+              <div className="relative aspect-square bg-surface">
                 <ProductImage src={src} alt={`Photo ${i + 1}`} sizes="160px" />
                 {i === 0 && <span className="absolute left-1 top-1 bg-ink px-1.5 py-0.5 text-[0.65rem]">Principale</span>}
               </div>
@@ -106,7 +106,7 @@ export function ImageUploader({ images, onChange, folder, max = 12, error }: Pro
       >
         {busy ? "Envoi en cours…" : "Ajouter des photos"}
       </label>
-      <p className="mt-2 text-xs text-smoke">JPG, PNG, WebP ou AVIF, 8 Mo maximum. Format vertical 4:5 conseillé (ex : 1600 × 2000 px).</p>
+      <p className="mt-2 text-xs text-smoke">JPG, PNG, WebP ou AVIF, 8 Mo maximum. Format carré conseillé (ex : 1600 × 1600 px).</p>
       {(message || error) && <p className="mt-2 text-sm text-danger">{message ?? error}</p>}
     </div>
   );

@@ -67,7 +67,7 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
           <ul className="mt-4 divide-y divide-line border-y border-line">
             {order.order_items.map((i) => (
               <li key={i.id} className="flex gap-4 py-4">
-                <div className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden bg-surface">
+                <div className="relative aspect-square w-16 shrink-0 overflow-hidden bg-surface">
                   {i.image && <ProductImage src={i.image} alt="" sizes="64px" />}
                 </div>
                 <div className="min-w-0 flex-1 text-sm">

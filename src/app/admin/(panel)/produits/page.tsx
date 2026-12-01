@@ -44,7 +44,7 @@ export default async function ProductsPage() {
             const stock = totalStock(p);
             return (
               <li key={p.id} className="flex flex-wrap items-center gap-4 py-4">
-                <div className="relative aspect-[4/5] w-14 shrink-0 overflow-hidden bg-surface">
+                <div className="relative aspect-square w-14 shrink-0 overflow-hidden bg-surface">
                   <ProductImage src={galleryImages(p)[0]} alt="" sizes="56px" />
                 </div>
                 <div className="min-w-0 flex-1">

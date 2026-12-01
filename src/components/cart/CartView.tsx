@@ -36,7 +36,7 @@ export function CartView({ deliveryFee }: { deliveryFee: number }) {
           <li key={item.key} className="flex gap-4 py-6 md:gap-6">
             <Link
               href={`/produit/${item.slug}?couleur=${encodeURIComponent(item.color)}`}
-              className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden bg-surface md:w-32"
+              className="relative aspect-square w-24 shrink-0 overflow-hidden bg-surface md:w-32"
             >
               <ProductImage src={item.image} alt={item.name} sizes="128px" />
             </Link>

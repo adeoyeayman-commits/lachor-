@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { SloganWall } from "@/components/shop/SloganWall";
 import { getProducts, getSettings } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
+import { gridEntries } from "@/lib/product-utils";
 
 export const revalidate = 60;
 
@@ -33,8 +34,8 @@ export default async function HomePage() {
           <p className="mt-16 text-fog">Les modèles du drop arrivent bientôt.</p>
         ) : (
           <div className="mt-12 grid grid-cols-2 gap-x-3 gap-y-12 md:mt-16 md:gap-x-6 lg:grid-cols-3">
-            {featured.map((p, i) => (
-              <ProductCard key={p.id} product={p} priority={i < 2} />
+            {gridEntries(featured).map(({ product, color }, i) => (
+              <ProductCard key={`${product.id}-${color ?? ""}`} product={product} initialColor={color} priority={i < 2} />
             ))}
           </div>
         )}

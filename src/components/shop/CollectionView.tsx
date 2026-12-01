@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import { cn } from "@/lib/format";
-import { collectColors } from "@/lib/product-utils";
+import { collectColors, gridEntries } from "@/lib/product-utils";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
 
@@ -60,8 +60,8 @@ export function CollectionView({ products }: { products: Product[] }) {
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-12 md:mt-12 md:gap-x-6 lg:grid-cols-3">
-          {visible.map((p, i) => (
-            <ProductCard key={`${p.id}-${active ?? "all"}`} product={p} initialColor={active ?? undefined} priority={i < 2} />
+          {gridEntries(visible, active).map(({ product, color }, i) => (
+            <ProductCard key={`${product.id}-${color ?? "all"}`} product={product} initialColor={color} priority={i < 2} />
           ))}
         </div>
       )}

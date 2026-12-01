@@ -87,7 +87,7 @@ export function ProductView({ product, settings, initialColor }: Props) {
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       {/* Galerie */}
       <div className="lg:col-span-7">
-        <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+        <div className="relative aspect-square overflow-hidden bg-surface">
           <ProductImage
             key={images[imageIndex]}
             src={images[imageIndex]}
@@ -106,7 +106,7 @@ export function ProductView({ product, settings, initialColor }: Props) {
                 aria-label={`Photo ${i + 1} sur ${images.length}`}
                 aria-pressed={i === imageIndex}
                 className={cn(
-                  "relative aspect-[4/5] overflow-hidden bg-surface outline-offset-2 transition-opacity",
+                  "relative aspect-square overflow-hidden bg-surface outline-offset-2 transition-opacity",
                   i === imageIndex ? "opacity-100 ring-1 ring-paper" : "opacity-50 hover:opacity-100",
                 )}
               >

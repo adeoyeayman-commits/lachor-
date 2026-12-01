@@ -152,7 +152,7 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
           <ul className="mt-5 divide-y divide-line">
             {items.map((i) => (
               <li key={i.key} className="flex gap-4 py-4">
-                <div className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden bg-surface">
+                <div className="relative aspect-square w-16 shrink-0 overflow-hidden bg-surface">
                   <ProductImage src={i.image} alt="" sizes="64px" />
                 </div>
                 <div className="min-w-0 flex-1 text-sm">

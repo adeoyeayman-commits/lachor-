@@ -44,3 +44,14 @@ export function stockLabel(stock: number): string {
   if (stock <= LOW_STOCK_THRESHOLD) return `Plus que ${stock} en stock`;
   return "En stock";
 }
+
+/**
+ * Cartes à afficher dans une grille : avec peu de modèles, une carte par couleur
+ * (ex. un seul T-shirt en Noir et Blanc → deux cartes côte à côte).
+ */
+export function gridEntries(products: Product[], color?: string | null): { product: Product; color?: string }[] {
+  if (color || products.length > 2) return products.map((product) => ({ product, color: color ?? undefined }));
+  return products.flatMap((product) =>
+    product.colors.length > 1 ? product.colors.map((c) => ({ product, color: c.name })) : [{ product }],
+  );
+}

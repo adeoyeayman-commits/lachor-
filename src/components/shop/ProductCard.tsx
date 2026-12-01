@@ -24,7 +24,7 @@ export function ProductCard({ product, initialColor, priority }: Props) {
 
   return (
     <article className="group flex flex-col">
-      <Link href={href} className="relative block aspect-[4/5] overflow-hidden bg-surface" tabIndex={-1} aria-hidden="true">
+      <Link href={href} className="relative block aspect-square overflow-hidden bg-surface" tabIndex={-1} aria-hidden="true">
         <ProductImage
           src={imageForColor(product, color)}
           alt=""
