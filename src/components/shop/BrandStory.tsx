@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RevealWords } from "./RevealWords";
 
 /** Bloc "état d'esprit" sur fond vert LACHOR */
 export function BrandStory({ text, withLink = true }: { text: string; withLink?: boolean }) {
@@ -12,7 +13,10 @@ export function BrandStory({ text, withLink = true }: { text: string; withLink?:
           L’état d’esprit
         </h2>
         <div className="md:col-span-9">
-          <p className="max-w-[22ch] font-display text-[clamp(2rem,4.6vw,4.25rem)] uppercase leading-[0.98]">{first}</p>
+          <RevealWords
+            text={first ?? ""}
+            className="max-w-[22ch] font-display text-[clamp(2rem,4.6vw,4.25rem)] uppercase leading-[0.98]"
+          />
           {rest.length > 0 && (
             <p className="mt-10 max-w-[46ch] text-lg leading-relaxed text-paper/80 md:text-xl">{rest.join(" ")}</p>
           )}
