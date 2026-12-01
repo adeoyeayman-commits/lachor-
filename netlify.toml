@@ -1,0 +1,7 @@
+# Déploiement Netlify (Next.js détecté automatiquement)
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"

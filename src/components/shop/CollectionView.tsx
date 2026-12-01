@@ -1,0 +1,94 @@
+"use client";
+
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import { cn } from "@/lib/format";
+import { collectColors } from "@/lib/product-utils";
+import type { Product } from "@/lib/types";
+import { ProductCard } from "./ProductCard";
+
+export function CollectionView({ products }: { products: Product[] }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const colors = useMemo(() => collectColors(products), [products]);
+
+  const requested = params.get("couleur");
+  const active = colors.find((c) => c.name.toLowerCase() === requested?.toLowerCase())?.name ?? null;
+
+  const visible = active
+    ? products.filter((p) => p.colors.some((c) => c.name.toLowerCase() === active.toLowerCase()))
+    : products;
+
+  const select = (name: string | null) => {
+    const next = new URLSearchParams(params.toString());
+    if (name) next.set("couleur", name);
+    else next.delete("couleur");
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
+        <div role="group" aria-label="Filtrer par couleur" className="-mx-1 flex flex-wrap gap-1">
+          <FilterChip active={!active} onClick={() => select(null)}>
+            Toutes
+          </FilterChip>
+          {colors.map((c) => (
+            <FilterChip key={c.name} active={active === c.name} onClick={() => select(c.name)}>
+              <span
+                aria-hidden="true"
+                className="h-3 w-3 rounded-full border border-white/30"
+                style={{ backgroundColor: c.hex }}
+              />
+              {c.name}
+            </FilterChip>
+          ))}
+        </div>
+        <p className="text-sm text-fog" aria-live="polite">
+          {visible.length} modèle{visible.length > 1 ? "s" : ""}
+        </p>
+      </div>
+
+      {visible.length === 0 ? (
+        <div className="py-24 text-center">
+          <p className="text-fog">Aucun modèle dans cette couleur pour le moment.</p>
+          <button type="button" onClick={() => select(null)} className="btn btn-ghost mt-6">
+            Voir tous les modèles
+          </button>
+        </div>
+      ) : (
+        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-12 md:mt-12 md:gap-x-6 lg:grid-cols-3">
+          {visible.map((p, i) => (
+            <ProductCard key={`${p.id}-${active ?? "all"}`} product={p} initialColor={active ?? undefined} priority={i < 2} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FilterChip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        "flex min-h-10 items-center gap-2 border px-4 text-[0.78rem] font-semibold uppercase tracking-[0.1em] transition-colors",
+        active ? "border-paper bg-paper text-ink" : "border-line text-fog hover:border-paper/60 hover:text-paper",
+      )}
+    >
+      {children}
+    </button>
+  );
+}

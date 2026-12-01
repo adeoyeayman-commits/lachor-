@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2a2e2c"/><stop offset="1" stop-color="#0f1211"/></radialGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<ellipse cx="400" cy="818" rx="240" ry="16" fill="#000" opacity=".45"/>
+<path d="M292 214 Q400 286 508 214 L622 246 Q690 300 738 372 L652 446 L610 404 L616 804 Q400 822 184 804 L190 404 L148 446 L62 372 Q110 300 178 246 Z" fill="#0c0c0c"/>
+<path d="M292 214 Q400 286 508 214 L622 246 Q690 300 738 372 L652 446 L610 404 L616 804 Q400 822 184 804 L190 404 L148 446 L62 372 Q110 300 178 246 Z" fill="url(#sh)"/>
+<path d="M292 214 Q400 286 508 214 L622 246 Q690 300 738 372 L652 446 L610 404 L616 804 Q400 822 184 804 L190 404 L148 446 L62 372 Q110 300 178 246 Z" fill="url(#top)"/>
+<path d="M292 214 Q400 286 508 214 Q400 306 292 214Z" fill="#050505"/>
+<path d="M300 222 Q400 290 500 222" fill="none" stroke="#050505" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+<path d="M300 520 Q330 640 296 790 M520 470 Q500 600 540 790" stroke="#000" stroke-opacity=".07" stroke-width="12" fill="none" stroke-linecap="round"/>
+<path d="M190 404 L178 250 M610 404 L622 250" stroke="#000" stroke-opacity=".15" stroke-width="3" fill="none"/>
+<g transform="translate(322.54 353.27) scale(0.03324)"><path fill="#f2f2f2" d="M74 -688H295V-176H648V0H74Z M1192 0 1163 -97H922L893 0H667L918 -688H1175L1426 0ZM968 -251H1117L1045 -496H1041Z M2158 -405H1947Q1947 -465 1915.5 -500.0Q1884 -535 1826 -535Q1759 -535 1727.5 -493.0Q1696 -451 1696 -376V-312Q1696 -238 1727.5 -195.5Q1759 -153 1824 -153Q1888 -153 1921.0 -186.0Q1954 -219 1954 -279H2158Q2158 -138 2071.5 -63.0Q1985 12 1827 12Q1651 12 1560.5 -78.0Q1470 -168 1470 -344Q1470 -520 1560.5 -610.0Q1651 -700 1827 -700Q1980 -700 2069.0 -623.5Q2158 -547 2158 -405Z M2731 0V-261H2488V0H2267V-688H2488V-437H2731V-688H2952V0Z M3804 -344Q3804 -170 3707.0 -79.0Q3610 12 3432 12Q3254 12 3157.5 -78.5Q3061 -169 3061 -344Q3061 -519 3157.5 -609.5Q3254 -700 3432 -700Q3610 -700 3707.0 -609.0Q3804 -518 3804 -344ZM3287 -376V-312Q3287 -239 3324.0 -196.0Q3361 -153 3432 -153Q3503 -153 3540.5 -196.0Q3578 -239 3578 -312V-376Q3578 -449 3540.5 -492.0Q3503 -535 3432 -535Q3361 -535 3324.0 -492.0Q3287 -449 3287 -376Z M4433 -288 4586 0H4338L4216 -251H4134V0H3913V-688H4334Q4408 -688 4460.5 -659.5Q4513 -631 4539.5 -582.5Q4566 -534 4566 -477Q4566 -414 4532.0 -363.0Q4498 -312 4433 -288ZM4279 -531H4134V-404H4279Q4305 -404 4323.0 -422.5Q4341 -441 4341 -468Q4341 -495 4323.0 -513.0Q4305 -531 4279 -531Z"/></g>
+<text x="400" y="955" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#6f7572">PHOTO PROVISOIRE — NOIR</text>
+</svg>

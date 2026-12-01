@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   LACHOR — Design tokens
+   Noir profond · blanc · vert très foncé
+   ===================================================================== */
+@theme {
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-fog: #a6aba8;       /* texte secondaire sur noir (contraste AA) */
+  --color-smoke: #6f7572;     /* texte tertiaire, mentions */
+  --color-line: #242826;      /* filets et bordures */
+  --color-surface: #0f1211;   /* fonds de photos et champs */
+  --color-forest: #0b3d2a;    /* vert LACHOR : accents, sélection */
+  --color-forest-deep: #062218; /* grands aplats verts */
+  --color-forest-line: #1d5a41; /* bordures sur vert */
+  --color-danger: #ff8a7a;
+
+  --font-display: var(--font-archivo-black), "Archivo Black", "Arial Black", Impact, sans-serif;
+  --font-sans: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* évite le zoom automatique sur iPhone */
+  }
+}
+
+/* Grain photographique discret */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Texte en contour (mur du slogan) */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.34);
+}
+
+/* Bouton principal et secondaire */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms,
+    color 200ms,
+    border-color 200ms,
+    opacity 200ms;
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  &:hover:not(:disabled) {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+}
+
+@utility btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.35);
+  color: var(--color-paper);
+  &:hover:not(:disabled) {
+    border-color: var(--color-paper);
+    background: rgb(255 255 255 / 0.06);
+  }
+}
+
+/* Champs de formulaire */
+@utility field {
+  width: 100%;
+  min-height: 3.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  padding: 0.75rem 1rem;
+  color: var(--color-paper);
+  border-radius: 0;
+  transition: border-color 150ms;
+  &::placeholder {
+    color: var(--color-smoke);
+  }
+  &:hover {
+    border-color: #3a403d;
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-paper);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+/* Entrée du hero : le mot LACHOR monte depuis le bas, une seule fois */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-rise {
+  animation: rise 1.1s var(--ease-out-expo) 0.15s both;
+}
+.animate-fade {
+  animation: fade 0.9s ease 0.7s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
