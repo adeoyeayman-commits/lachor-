@@ -1,6 +1,7 @@
 # LACHOR — Boutique en ligne officielle
 
 **CONSISTENCY OVER EXCUSES.**
+Mise en ligne du Consistency Tee
 
 Site e-commerce de la marque LACHOR : boutique, panier, commande avec **paiement à la livraison**, et espace administrateur (produits, stocks, commandes, paramètres).
 
