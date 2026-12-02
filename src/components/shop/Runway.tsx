@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { cn, formatPrice } from "@/lib/format";
 import { galleryImages, imageForColor, stockFor } from "@/lib/product-utils";
@@ -16,36 +16,171 @@ export type RunwayLook = {
   product: Product;
 };
 
-/** Place de chaque mannequin selon son rang derrière le look affiché (0 = devant) */
-const DESKTOP = [
-  { x: 64, s: 1, blur: 0, o: 1 },
-  { x: 40, s: 0.76, blur: 1.5, o: 0.9 },
-  { x: 24, s: 0.6, blur: 3, o: 0.65 },
-  { x: 11, s: 0.48, blur: 4.5, o: 0.4 },
+type Slot = { x: number; s: number; blur: number; o: number };
+
+/**
+ * Places des mannequins selon leur rang par rapport au look affiché.
+ * Rang -1 : look qui vient de sortir (vers la droite) ; 0 : devant ; 1 à 3 : derrière ; 4 : caché au fond.
+ * x est exprimé en fraction de la largeur de la scène (centre du mannequin).
+ */
+const DESKTOP: Slot[] = [
+  { x: 0.95, s: 1.12, blur: 0, o: 0 },
+  { x: 0.64, s: 1, blur: 0, o: 1 },
+  { x: 0.4, s: 0.76, blur: 1.5, o: 0.9 },
+  { x: 0.24, s: 0.6, blur: 3, o: 0.65 },
+  { x: 0.11, s: 0.48, blur: 4.5, o: 0.4 },
+  { x: 0.02, s: 0.4, blur: 6, o: 0 },
 ];
-const MOBILE = [
-  { x: 62, s: 1, blur: 0, o: 1 },
-  { x: 30, s: 0.72, blur: 1.5, o: 0.85 },
-  { x: 12, s: 0.56, blur: 3, o: 0.55 },
-  { x: 2, s: 0.44, blur: 4.5, o: 0 },
+const MOBILE: Slot[] = [
+  { x: 1.02, s: 1.1, blur: 0, o: 0 },
+  { x: 0.62, s: 1, blur: 0, o: 1 },
+  { x: 0.3, s: 0.72, blur: 0, o: 0.85 },
+  { x: 0.12, s: 0.56, blur: 0, o: 0.5 },
+  { x: 0.02, s: 0.44, blur: 0, o: 0 },
+  { x: -0.05, s: 0.4, blur: 0, o: 0 },
 ];
+
+/** Interpole la place d'un mannequin pour un rang fractionnaire d ∈ [-1, 4] */
+function slotAt(slots: Slot[], d: number): Slot {
+  const t = Math.min(4, Math.max(-1, d)) + 1; // 0 … 5
+  const i = Math.min(4, Math.floor(t));
+  const f = t - i;
+  const a = slots[i];
+  const b = slots[i + 1];
+  return {
+    x: a.x + (b.x - a.x) * f,
+    s: a.s + (b.s - a.s) * f,
+    blur: a.blur + (b.blur - a.blur) * f,
+    o: a.o + (b.o - a.o) * f,
+  };
+}
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const mod = (a: number, n: number) => ((a % n) + n) % n;
 
 export function Runway({ looks }: { looks: RunwayLook[] }) {
-  const [index, setIndex] = useState(0);
   const n = looks.length;
-  const go = useCallback((dir: 1 | -1) => setIndex((i) => (i + dir + n) % n), [n]);
-  const startX = useRef<number | null>(null);
+  const [index, setIndex] = useState(0);
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    startX.current = e.clientX;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Position continue (en nombre de looks) et cible vers laquelle elle glisse
+  const pos = useRef(0);
+  const target = useRef(0);
+  const raf = useRef(0);
+  const last = useRef(0);
+  const drag = useRef<{ x: number; p: number; t: number; v: number; moved: boolean } | null>(null);
+  const reduced = useRef(false);
+
+  /** Place chaque mannequin pour la position courante (écriture directe dans le DOM, sans re-rendu) */
+  const paint = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const w = stage.clientWidth;
+    const desktop = window.innerWidth >= 1024;
+    const slots = desktop ? DESKTOP : MOBILE;
+    itemRefs.current.forEach((el, j) => {
+      if (!el) return;
+      let d = mod(j - pos.current, n);
+      if (d > n - 1) d -= n;
+      if (d > n - 1.5 && n > 2) d -= n; // le look précédent sort par la droite
+      const sl = slotAt(slots, d);
+      const elW = el.offsetWidth;
+      el.style.transform = `translate3d(${sl.x * w - elW / 2}px,0,0) scale(${sl.s})`;
+      el.style.opacity = sl.o.toFixed(3);
+      el.style.zIndex = String(Math.round(100 - Math.abs(d) * 10));
+      el.style.filter = desktop && sl.blur > 0.2 ? `blur(${sl.blur.toFixed(1)}px)` : "none";
+      el.style.pointerEvents = sl.o < 0.05 ? "none" : "auto";
+    });
+  }, [n]);
+
+  const tick = useCallback(
+    (now: number) => {
+      const dt = Math.min(0.05, (now - (last.current || now)) / 1000);
+      last.current = now;
+      if (!drag.current) {
+        const diff = target.current - pos.current;
+        // Ressort amorti : glisse vite puis se pose en douceur
+        pos.current += diff * (1 - Math.exp(-dt * 9));
+        if (Math.abs(diff) < 0.0005) pos.current = target.current;
+      }
+      paint();
+      if (drag.current || pos.current !== target.current) {
+        raf.current = requestAnimationFrame(tick);
+      } else {
+        raf.current = 0;
+        last.current = 0;
+      }
+    },
+    [paint],
+  );
+
+  const run = useCallback(() => {
+    if (reduced.current) {
+      pos.current = target.current;
+      paint();
+      return;
+    }
+    if (!raf.current) raf.current = requestAnimationFrame(tick);
+  }, [paint, tick]);
+
+  const goTo = useCallback(
+    (t: number) => {
+      target.current = t;
+      setIndex(mod(Math.round(t), n));
+      run();
+    },
+    [n, run],
+  );
+
+  const go = useCallback((dir: 1 | -1) => goTo(Math.round(target.current) + dir), [goTo]);
+
+  useEffect(() => {
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    paint();
+    const onResize = () => paint();
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, [paint]);
+
+  // Glisser au doigt ou à la souris : les mannequins suivent le geste
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.current = { x: e.clientX, p: pos.current, t: performance.now(), v: 0, moved: false };
+    run();
   };
-  const onPointerUp = (e: React.PointerEvent) => {
-    if (startX.current === null) return;
-    const dx = e.clientX - startX.current;
-    startX.current = null;
-    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const stage = stageRef.current;
+    if (!d || !stage) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 6) {
+      d.moved = true;
+      stage.setPointerCapture(e.pointerId);
+    }
+    if (!d.moved) return;
+    const span = stage.clientWidth * (window.innerWidth >= 1024 ? 0.32 : 0.5);
+    const next = d.p - dx / span;
+    const now = performance.now();
+    const dtt = Math.max(1, now - d.t);
+    d.v = 0.8 * d.v + 0.2 * (((next - pos.current) / dtt) * 1000); // looks par seconde
+    d.t = now;
+    pos.current = next;
+  };
+  const endDrag = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    if (!d.moved) {
+      run();
+      return;
+    }
+    // Élan : un geste rapide peut avancer de plus d'un look
+    const projected = pos.current + Math.max(-2, Math.min(2, d.v * 0.18));
+    goTo(Math.round(projected));
   };
 
   const look = looks[index];
@@ -55,6 +190,7 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
       {/* Scène */}
       <div className="lg:col-span-8">
         <div
+          ref={stageRef}
           role="group"
           aria-roledescription="carrousel"
           aria-label={`Look ${pad(index + 1)} sur ${pad(n)}`}
@@ -64,59 +200,47 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
             if (e.key === "ArrowLeft") go(-1);
           }}
           onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          onPointerCancel={() => (startX.current = null)}
-          className="relative h-[clamp(420px,68svh,720px)] touch-pan-y select-none overflow-hidden outline-offset-4"
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          className="relative h-[clamp(420px,68svh,720px)] cursor-grab touch-pan-y select-none overflow-hidden outline-offset-4 active:cursor-grabbing"
         >
           {/* Lumière et sol */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-3/4 bg-[radial-gradient(60%_70%_at_62%_100%,rgba(29,90,65,0.45),transparent_70%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-[radial-gradient(60%_70%_at_62%_100%,rgba(29,90,65,0.45),transparent_70%)]"
           />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-[3%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[3%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
-          {looks.map((l, j) => {
-            const d = (j - index + n) % n;
-            const exiting = d === n - 1 && n > 2;
-            const hidden = !exiting && d > 3;
-            return (
-              <button
-                key={l.image}
-                type="button"
-                tabIndex={-1}
-                aria-hidden={d !== 0}
-                onClick={() => d !== 0 && setIndex(j)}
-                className={cn(
-                  "absolute bottom-0 aspect-[2/3] h-full origin-bottom transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                  d === 0 ? "cursor-default" : "cursor-pointer",
-                  (hidden || exiting) && "pointer-events-none",
-                )}
-                style={
-                  {
-                    zIndex: exiting ? 20 : 10 - d,
-                    "--x-d": `${(exiting ? { x: 92 } : DESKTOP[Math.min(d, 3)]).x}%`,
-                    "--x-m": `${(exiting ? { x: 96 } : MOBILE[Math.min(d, 3)]).x}%`,
-                    "--s-d": exiting ? 1.12 : DESKTOP[Math.min(d, 3)].s,
-                    "--s-m": exiting ? 1.12 : MOBILE[Math.min(d, 3)].s,
-                    "--o-d": exiting || hidden ? 0 : DESKTOP[Math.min(d, 3)].o,
-                    "--o-m": exiting || hidden ? 0 : MOBILE[Math.min(d, 3)].o,
-                    "--b": `${exiting ? 0 : DESKTOP[Math.min(d, 3)].blur}px`,
-                  } as React.CSSProperties
-                }
-                data-runway-item
-              >
-                <Image
-                  src={l.image}
-                  alt={d === 0 ? l.alt : ""}
-                  fill
-                  sizes="(min-width: 1024px) 34vw, 70vw"
-                  loading={d <= 2 ? "eager" : "lazy"}
-                  className="object-contain object-bottom drop-shadow-[0_30px_30px_rgba(0,0,0,0.6)]"
-                  draggable={false}
-                />
-              </button>
-            );
-          })}
+          {looks.map((l, j) => (
+            <button
+              key={l.image}
+              ref={(el) => {
+                itemRefs.current[j] = el;
+              }}
+              type="button"
+              tabIndex={-1}
+              aria-hidden={j !== index}
+              onClick={() => {
+                if (j === index) return;
+                // Chemin le plus court vers le look touché
+                let delta = mod(j - Math.round(target.current), n);
+                if (delta > n / 2) delta -= n;
+                goTo(Math.round(target.current) + delta);
+              }}
+              className="absolute bottom-0 left-0 aspect-[2/3] h-full origin-bottom opacity-0 will-change-transform"
+            >
+              <Image
+                src={l.image}
+                alt={j === index ? l.alt : ""}
+                fill
+                sizes="(min-width: 1024px) 34vw, 70vw"
+                loading={j <= 2 ? "eager" : "lazy"}
+                className="pointer-events-none object-contain object-bottom drop-shadow-[0_30px_30px_rgba(0,0,0,0.6)]"
+                draggable={false}
+              />
+            </button>
+          ))}
         </div>
 
         <div className="mt-5 flex items-center justify-between gap-4">
@@ -137,7 +261,9 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
 
       {/* Le look */}
       <div className="lg:col-span-4">
-        <LookPanel key={index} look={look} />
+        <div key={index} className="animate-panel">
+          <LookPanel look={look} />
+        </div>
       </div>
     </div>
   );

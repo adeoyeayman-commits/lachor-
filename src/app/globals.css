@@ -138,19 +138,18 @@
   }
 }
 
-/* Défilé : position de chaque mannequin (variables posées par le composant Runway) */
-[data-runway-item] {
-  left: var(--x-m);
-  opacity: var(--o-m);
-  transform: translateX(-50%) scale(var(--s-m));
-  filter: blur(var(--b));
-}
-@media (min-width: 1024px) {
-  [data-runway-item] {
-    left: var(--x-d);
-    opacity: var(--o-d);
-    transform: translateX(-50%) scale(var(--s-d));
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-panel {
+  animation: panel-in 0.5s var(--ease-out-expo) both;
 }
 
 /* Entrée du hero : le mot LACHOR monte depuis le bas, une seule fois */
