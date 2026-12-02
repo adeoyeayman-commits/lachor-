@@ -24,7 +24,6 @@ export default async function HomePage() {
       <Hero settings={settings} />
 
       <Ribbons
-        className="bg-bg"
         items={[settings.slogan, `${settings.brand_name} Bénin`, settings.drop_label, "Discipline", "Constance", "Les légendes ne meurent jamais"]}
       />
 

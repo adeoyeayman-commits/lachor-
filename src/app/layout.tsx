@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
-      <body className="min-h-dvh bg-bg text-fg">{children}</body>
+      <body className="min-h-dvh text-fg">{children}</body>
     </html>
   );
 }

@@ -188,7 +188,7 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
   const look = looks[index];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+    <div data-fx-skip className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
       {/* Scène */}
       <div className="lg:col-span-8">
         <div

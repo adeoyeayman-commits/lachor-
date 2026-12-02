@@ -13,7 +13,7 @@ export function Hero({ settings }: { settings: Settings }) {
   const lines = words.length > 2 ? [words.slice(0, 1).join(" "), words.slice(1).join(" ")] : [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
 
   return (
-    <section aria-label="Lancement" className="grain relative flex min-h-[82svh] touch-pan-y items-center justify-center overflow-hidden bg-night text-white">
+    <section data-fx-skip aria-label="Lancement" className="grain relative flex min-h-[82svh] touch-pan-y items-center justify-center overflow-hidden bg-night text-white">
       {settings.hero_image_url ? (
         <>
           <Image

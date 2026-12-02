@@ -1,5 +1,6 @@
 import { AddedToast } from "@/components/cart/AddedToast";
 import { CustomCursor } from "@/components/shop/CustomCursor";
+import { Immersion } from "@/components/shop/Immersion";
 import { IntroCurtain } from "@/components/shop/IntroCurtain";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { Footer } from "@/components/shop/Footer";
@@ -31,6 +32,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
         <Footer settings={settings} />
       </div>
       <AddedToast />
+      <Immersion />
       <IntroCurtain />
       <CustomCursor />
     </CartProvider>

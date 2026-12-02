@@ -93,6 +93,18 @@ export function Footer({ settings }: { settings: Settings }) {
           )}
         </div>
       </div>
+      {/* Mot de fin : les lettres montent quand on arrive en bas */}
+      <div className="relative overflow-hidden px-5 pb-6 text-center md:px-10">
+        <p className="footer-word select-none overflow-hidden whitespace-nowrap pt-2 font-light uppercase leading-[1.05] tracking-[0.18em] text-forest-bright/90 [font-size:clamp(3rem,15vw,13rem)] [margin-right:-0.18em]">
+          <span className="sr-only">{settings.brand_name}</span>
+          {Array.from(settings.brand_name.toUpperCase()).map((ch, i) => (
+            <span key={i} aria-hidden="true" style={{ ["--i" as string]: i }}>
+              {ch}
+            </span>
+          ))}
+        </p>
+        <p className="mt-4 text-xs uppercase tracking-[0.4em] text-white/50">Les légendes ne meurent jamais</p>
+      </div>
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-4 px-5 py-8 md:flex-row md:justify-between md:px-10">
           <Lockup size="sm" className="[&_svg]:text-forest-bright [&>span:last-child]:text-white/50" />

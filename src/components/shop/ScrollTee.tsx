@@ -64,6 +64,7 @@ export function ScrollTee({ product }: { product: Product }) {
 
   return (
     <section
+      data-fx-skip
       ref={wrap}
       aria-labelledby="h-piece"
       className={cn("relative bg-night text-white", reduced ? "" : "h-[260svh]")}

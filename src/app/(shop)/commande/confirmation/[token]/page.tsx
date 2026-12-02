@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClearCart } from "@/components/cart/ClearCart";
+import { Celebrate } from "@/components/shop/Celebrate";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { getSettings } from "@/lib/data";
 import { isSupabaseConfigured } from "@/lib/env";
@@ -33,8 +34,11 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
   return (
     <div className="mx-auto max-w-[1100px] px-5 pb-24 pt-14 md:px-10 md:pb-32 md:pt-20">
       <ClearCart />
-      <p className="text-sm text-muted">Merci {order.customer_name.split(" ")[0]}.</p>
-      <h1 className="title-xl mt-3">Commande confirmée</h1>
+      <div className="text-center">
+        <Celebrate />
+        <p className="text-sm text-muted">Merci {order.customer_name.split(" ")[0]}.</p>
+        <h1 className="title-xl mt-3">Commande confirmée</h1>
+      </div>
 
       <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
         <div className="bg-bg p-6">

@@ -17,7 +17,7 @@ export function Ribbons({ items, className }: { items: string[]; className?: str
   );
 
   return (
-    <section aria-label={items.join(", ")} className={cn("relative overflow-hidden py-14 md:py-20", className)}>
+    <section data-fx-skip aria-label={items.join(", ")} className={cn("relative overflow-hidden py-14 md:py-20", className)}>
       <div className="relative z-10 -mx-[5%] rotate-[-3deg] bg-forest py-4 text-white shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] md:py-5">
         <div className="ribbon-left flex w-max">
           {row("green", false)}
