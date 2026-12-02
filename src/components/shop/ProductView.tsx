@@ -9,7 +9,9 @@ import { cn, formatDropDate, formatPrice } from "@/lib/format";
 import { galleryImages, imageForColor, LOW_STOCK_THRESHOLD, stockFor, stockForColor } from "@/lib/product-utils";
 import type { Product, Settings } from "@/lib/types";
 import { ProductImage } from "./ProductImage";
+import { Tee3D } from "./Tee3D";
 import { TiltCard } from "./TiltCard";
+import { viewer3DFor } from "@/lib/viewer3d";
 
 type Props = {
   product: Product;
@@ -20,6 +22,9 @@ type Props = {
 export function ProductView({ product, settings, initialColor }: Props) {
   const { add } = useCart();
   const images = useMemo(() => galleryImages(product), [product]);
+  const viewer = useMemo(() => viewer3DFor(product.slug), [product.slug]);
+  // Vue affichée : la 3D par défaut quand elle existe, sinon les photos
+  const [show3D, setShow3D] = useState(viewer !== null);
 
   const startColor =
     initialColor && product.colors.some((c) => c.name === initialColor)
@@ -88,36 +93,70 @@ export function ProductView({ product, settings, initialColor }: Props) {
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       {/* Galerie */}
       <div className="lg:col-span-7">
-        <TiltCard max={6}>
-          <div className="relative aspect-square overflow-hidden bg-surface [perspective:1400px]">
-            {/* Retournement 3D à chaque changement de photo (devant / dos) */}
-            <div key={images[imageIndex]} className="animate-flip absolute inset-0">
-              <ProductImage
-                src={images[imageIndex]}
-                alt={`${product.name}${color ? `, coloris ${color}` : ""}`}
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                priority
-              />
+        {viewer && show3D ? (
+          <Tee3D {...viewer} name={product.name} />
+        ) : (
+          <TiltCard max={6}>
+            <div className="relative aspect-square overflow-hidden bg-surface [perspective:1400px]">
+              {/* Retournement 3D à chaque changement de photo (devant / dos) */}
+              <div key={images[imageIndex]} className="animate-flip absolute inset-0">
+                <ProductImage
+                  src={images[imageIndex]}
+                  alt={`${product.name}${color ? `, coloris ${color}` : ""}`}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  priority={!viewer}
+                />
+              </div>
             </div>
-          </div>
-        </TiltCard>
-        {images.length > 1 && (
-          <div className="mt-3 grid grid-cols-5 gap-2 md:grid-cols-6" role="group" aria-label="Photos du produit">
-            {images.map((src, i) => (
+          </TiltCard>
+        )}
+        {(images.length > 1 || viewer) && (
+          <div className="mt-3 grid grid-cols-5 gap-2 md:grid-cols-6" role="group" aria-label="Vues du produit">
+            {viewer && (
               <button
-                key={src}
                 type="button"
-                onClick={() => setImageIndex(i)}
-                aria-label={`Photo ${i + 1} sur ${images.length}`}
-                aria-pressed={i === imageIndex}
+                onClick={() => setShow3D(true)}
+                aria-label="Vue 3D"
+                aria-pressed={show3D}
                 className={cn(
-                  "relative aspect-square overflow-hidden bg-surface outline-offset-2 transition-opacity",
-                  i === imageIndex ? "opacity-100 ring-1 ring-fg" : "opacity-50 hover:opacity-100",
+                  "relative flex aspect-square items-center justify-center overflow-hidden outline-offset-2 transition-opacity",
+                  viewer.stage === "dark" ? "tee3d-dark" : "tee3d-light",
+                  show3D ? "opacity-100 ring-1 ring-fg" : "opacity-60 hover:opacity-100",
                 )}
               >
-                <ProductImage src={src} alt="" sizes="120px" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={viewer.front} alt="" width={900} height={900} className="h-[86%] w-[86%] object-contain" />
+                <span
+                  className={cn(
+                    "absolute bottom-1 right-1 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-[0.12em]",
+                    viewer.stage === "dark" ? "bg-white text-night" : "bg-night text-white",
+                  )}
+                >
+                  3D
+                </span>
               </button>
-            ))}
+            )}
+            {images.map((src, i) => {
+              const active = !(viewer && show3D) && i === imageIndex;
+              return (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => {
+                    setImageIndex(i);
+                    setShow3D(false);
+                  }}
+                  aria-label={`Photo ${i + 1} sur ${images.length}`}
+                  aria-pressed={active}
+                  className={cn(
+                    "relative aspect-square overflow-hidden bg-surface outline-offset-2 transition-opacity",
+                    active ? "opacity-100 ring-1 ring-fg" : "opacity-50 hover:opacity-100",
+                  )}
+                >
+                  <ProductImage src={src} alt="" sizes="120px" />
+                </button>
+              );
+            })}
           </div>
         )}
       </div>

@@ -551,3 +551,24 @@ html.has-cursor select {
     transform: none;
   }
 }
+
+/* Visionneuse 3D de la fiche produit (Tee3D) */
+.tee3d-light {
+  background:
+    radial-gradient(70% 58% at 50% 40%, #ffffff 0%, #eef3f0 52%, #d7e3dc 100%);
+}
+.tee3d-dark {
+  background:
+    radial-gradient(64% 54% at 50% 40%, #17603f 0%, var(--color-forest) 42%, var(--color-forest-dark) 100%);
+}
+.tee3d-light .tee3d-shadow {
+  background: radial-gradient(closest-side, rgba(6, 36, 25, 0.38), rgba(6, 36, 25, 0.12) 60%, transparent);
+  filter: blur(6px);
+}
+.tee3d-dark .tee3d-shadow {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2) 60%, transparent);
+  filter: blur(6px);
+}
+.tee3d:focus-visible {
+  outline: 2px solid var(--color-forest);
+}
