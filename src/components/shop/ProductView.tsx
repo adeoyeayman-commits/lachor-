@@ -184,7 +184,7 @@ export function ProductView({ product, settings, initialColor }: Props) {
                       soldOut
                         ? "cursor-not-allowed border-line text-faint line-through"
                         : size === s
-                          ? "cursor-pointer border-fg bg-fg text-bg"
+                          ? "cursor-pointer border-forest bg-forest text-white"
                           : "cursor-pointer border-line hover:border-fg/60",
                     )}
                   >

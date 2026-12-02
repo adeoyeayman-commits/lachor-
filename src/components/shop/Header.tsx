@@ -74,7 +74,7 @@ export function Header() {
             </button>
 
             <Link href="/" aria-label="LACHOR Bénin, accueil" className="py-1">
-              <Lockup size="md" className={cn("transition-transform duration-300", scrolled && "md:scale-90")} />
+              <Lockup size="md" className={cn("transition-transform duration-300 [&_svg]:text-forest", scrolled && "md:scale-90")} />
             </Link>
 
             <Link
@@ -82,11 +82,18 @@ export function Header() {
               aria-label={hydrated && count > 0 ? `Panier, ${count} article${count > 1 ? "s" : ""}` : "Panier"}
               className="absolute right-3 flex h-11 items-center gap-2 px-2 md:right-10"
             >
-              <span className="label hidden md:inline">{cartLabel}</span>
+              <span className="label hidden md:inline">
+                Panier
+                {hydrated && count > 0 && (
+                  <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-[0.62rem] tracking-normal text-white">
+                    {count}
+                  </span>
+                )}
+              </span>
               <span className="relative md:hidden">
                 <BagIcon className="h-5 w-5" />
                 {hydrated && count > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-fg px-1 text-[0.6rem] font-semibold text-bg">
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-forest px-1 text-[0.6rem] font-semibold text-white">
                     {count}
                   </span>
                 )}
@@ -111,7 +118,7 @@ export function Header() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-0 -bottom-0.5 h-px origin-center bg-fg transition-transform duration-300",
+                        "absolute inset-x-0 -bottom-1 h-0.5 origin-center bg-forest transition-transform duration-300",
                         isActive(l.href) ? "scale-x-100" : "scale-x-0",
                       )}
                     />

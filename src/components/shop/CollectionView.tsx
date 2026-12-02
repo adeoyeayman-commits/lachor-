@@ -90,7 +90,7 @@ function FilterChip({
       aria-pressed={active}
       className={cn(
         "label flex min-h-10 items-center gap-2 border px-4 transition-colors",
-        active ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-fg hover:text-fg",
+        active ? "border-forest bg-forest text-white" : "border-line text-muted hover:border-fg hover:text-fg",
       )}
     >
       {children}

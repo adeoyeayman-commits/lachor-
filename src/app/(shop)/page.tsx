@@ -23,7 +23,7 @@ export default async function HomePage() {
           <h2 id="h-histoire" className="title-xl">
             Notre histoire
           </h2>
-          <span aria-hidden="true" className="mt-8 h-10 w-px bg-line" />
+          <span aria-hidden="true" className="mt-8 h-10 w-px bg-forest" />
           <div className="mt-8">
             <StoryText text={story} />
           </div>
@@ -34,13 +34,13 @@ export default async function HomePage() {
       </section>
 
       {/* Le drop */}
-      <section aria-labelledby="h-drop" className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+      <section aria-labelledby="h-drop" className="grain bg-forest text-white">
+        <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
           <div className="flex flex-col items-center text-center">
             <h2 id="h-drop" className="title-xl">
               {settings.drop_label}
             </h2>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/75">
               Lancement le {formatDropDate(settings.launch_date)}. Chaque pièce est payée à la livraison.
             </p>
           </div>
@@ -61,19 +61,19 @@ export default async function HomePage() {
                     />
                   </Link>
                   <h3 className="title-sm mt-6">{p.name}</h3>
-                  <p className="mt-2 text-sm text-muted">{formatPrice(p.price)}</p>
-                  <Link href={`/produit/${p.slug}`} className="btn btn-primary mt-6">
+                  <p className="mt-2 text-sm text-white/75">{formatPrice(p.price)}</p>
+                  <Link href={`/produit/${p.slug}`} className="btn btn-white mt-6">
                     Voir le t-shirt
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-14 text-center text-muted">Les pièces du drop arrivent bientôt.</p>
+            <p className="mt-14 text-center text-white/75">Les pièces du drop arrivent bientôt.</p>
           )}
 
           <div className="mt-16 flex justify-center">
-            <Link href="/produits" className="label border-b border-fg pb-1 [margin-right:-0.24em]">
+            <Link href="/produits" className="label border-b border-white pb-1 [margin-right:-0.24em]">
               Toute la collection
             </Link>
           </div>

@@ -11,8 +11,10 @@
   --color-faint: #73736c;       /* mentions, légendes */
   --color-line: #e7e7e3;        /* filets et bordures */
   --color-surface: #f4f4f2;     /* fonds de photos et cartes */
-  --color-night: #0b0b0b;       /* bannière d'accueil */
-  --color-forest: #0b3d2a;      /* vert LACHOR : touches et sélection */
+  --color-night: #0a0a0a;       /* noir LACHOR : bandeau, pied de page */
+  --color-forest: #0b3d2a;      /* vert LACHOR : boutons, sections, accents */
+  --color-forest-dark: #062419; /* vert très sombre (dégradés) */
+  --color-forest-bright: #43a077; /* vert lumineux, petites touches sur fond sombre */
   --color-forest-soft: #eef3f0; /* aplats verts très légers */
   --color-forest-line: #cfded6;
   --color-danger: #b42318;
@@ -43,7 +45,7 @@
     color: #fff;
   }
   :focus-visible {
-    outline: 1px solid var(--color-fg);
+    outline: 1px solid var(--color-forest);
     outline-offset: 3px;
   }
   input,
@@ -132,14 +134,25 @@
   }
 }
 
-/* Bouton plein : encre noire */
+/* Bouton plein : vert LACHOR, noir au survol */
 @utility btn-primary {
-  background: var(--color-fg);
+  background: var(--color-forest);
   color: #fff;
-  border: 1px solid var(--color-fg);
+  border: 1px solid var(--color-forest);
   &:hover:not(:disabled) {
-    background: var(--color-forest);
-    border-color: var(--color-forest);
+    background: var(--color-night);
+    border-color: var(--color-night);
+  }
+}
+
+/* Bouton plein blanc (sur fond vert ou noir) */
+@utility btn-white {
+  background: #fff;
+  color: var(--color-night);
+  border: 1px solid #fff;
+  &:hover:not(:disabled) {
+    background: transparent;
+    color: #fff;
   }
 }
 

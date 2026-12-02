@@ -13,14 +13,14 @@ export function Footer({ settings }: { settings: Settings }) {
   ].filter(Boolean) as { href: string; label: string; Icon: typeof InstagramIcon }[];
 
   return (
-    <footer className="mt-auto border-t border-line bg-bg">
+    <footer className="mt-auto bg-night text-white">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 text-center sm:grid-cols-3 sm:text-left md:px-10 md:py-20">
         <nav aria-label="La maison">
-          <h2 className="title-sm">La maison</h2>
+          <h2 className="title-sm text-forest-bright">La maison</h2>
           <ul className="mt-5 space-y-3 text-sm">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-muted transition-colors hover:text-fg">
+                <Link href={l.href} className="text-white/60 transition-colors hover:text-white">
                   {l.label}
                 </Link>
               </li>
@@ -29,43 +29,43 @@ export function Footer({ settings }: { settings: Settings }) {
         </nav>
 
         <nav aria-label="Mon espace">
-          <h2 className="title-sm">Mon espace</h2>
+          <h2 className="title-sm text-forest-bright">Mon espace</h2>
           <ul className="mt-5 space-y-3 text-sm">
             <li>
-              <Link href="/panier" className="text-muted transition-colors hover:text-fg">
+              <Link href="/panier" className="text-white/60 transition-colors hover:text-white">
                 Panier
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="text-muted transition-colors hover:text-fg">
+              <Link href="/contact" className="text-white/60 transition-colors hover:text-white">
                 Suivre ma commande
               </Link>
             </li>
-            <li className="text-muted">Paiement à la livraison</li>
+            <li className="text-white/60">Paiement à la livraison</li>
           </ul>
         </nav>
 
         <div>
-          <h2 className="title-sm">Lachor Bénin</h2>
-          <p className="mt-5 text-sm text-muted">{settings.slogan.charAt(0) + settings.slogan.slice(1).toLowerCase()}.</p>
+          <h2 className="title-sm text-forest-bright">Lachor Bénin</h2>
+          <p className="mt-5 text-sm text-white/60">{settings.slogan.charAt(0) + settings.slogan.slice(1).toLowerCase()}.</p>
           <ul className="mt-4 space-y-2 text-sm">
             {settings.contact_phone && (
               <li>
-                <a href={`tel:${settings.contact_phone.replace(/\s/g, "")}`} className="text-muted hover:text-fg">
+                <a href={`tel:${settings.contact_phone.replace(/\s/g, "")}`} className="text-white/60 hover:text-white">
                   {settings.contact_phone}
                 </a>
               </li>
             )}
             {settings.contact_whatsapp && (
               <li>
-                <a href={whatsappLink(settings.contact_whatsapp)} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-fg">
+                <a href={whatsappLink(settings.contact_whatsapp)} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white">
                   WhatsApp {settings.contact_whatsapp}
                 </a>
               </li>
             )}
             {settings.contact_email && (
               <li>
-                <a href={`mailto:${settings.contact_email}`} className="text-muted hover:text-fg">
+                <a href={`mailto:${settings.contact_email}`} className="text-white/60 hover:text-white">
                   {settings.contact_email}
                 </a>
               </li>
@@ -80,7 +80,7 @@ export function Footer({ settings }: { settings: Settings }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${settings.brand_name} sur ${label}`}
-                    className="flex h-10 w-10 items-center justify-center border border-line transition-colors hover:border-fg"
+                    className="flex h-10 w-10 items-center justify-center border border-white/20 transition-colors hover:border-forest-bright hover:bg-forest"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -90,10 +90,10 @@ export function Footer({ settings }: { settings: Settings }) {
           )}
         </div>
       </div>
-      <div className="border-t border-line">
+      <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-4 px-5 py-8 md:flex-row md:justify-between md:px-10">
-          <Lockup size="sm" />
-          <p className="text-xs text-faint">© {year} {settings.brand_name}. Tous droits réservés.</p>
+          <Lockup size="sm" className="[&_svg]:text-forest-bright [&>span:last-child]:text-white/50" />
+          <p className="text-xs text-white/45">© {year} {settings.brand_name}. Tous droits réservés.</p>
         </div>
       </div>
     </footer>

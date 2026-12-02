@@ -29,7 +29,7 @@ export function Hero({ settings }: { settings: Settings }) {
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_38%,#16241d_0%,#0b0b0b_70%)]"
+          className="absolute inset-0 bg-[radial-gradient(75%_65%_at_50%_35%,#14583d_0%,#0b3d2a_32%,#062419_58%,#0a0a0a_100%)]"
         />
       )}
 
@@ -49,7 +49,7 @@ export function Hero({ settings }: { settings: Settings }) {
         </p>
 
         <div className="animate-fade-up mt-10 flex flex-col items-center gap-5">
-          <Link href="/produits" className="btn btn-light">
+          <Link href="/produits" className="btn btn-white">
             Découvrir la collection
           </Link>
           <p className="text-xs text-white/60">

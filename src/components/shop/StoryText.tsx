@@ -27,7 +27,7 @@ export function StoryText({ text }: { text: string }) {
         if (isLast && lines.length > 1) {
           return (
             <div key={i} className="flex flex-col items-center pt-8">
-              <Emblem className="h-10 w-auto text-fg" />
+              <Emblem className="h-10 w-auto text-forest" />
               {lines.map((l, k) =>
                 isCaps(l) ? (
                   <p key={k} className="title-sm mt-5 text-fg [margin-right:-0.22em]">
@@ -45,7 +45,7 @@ export function StoryText({ text }: { text: string }) {
 
         if (lines.length === 1 && isCaps(lines[0])) {
           return (
-            <p key={i} className={cn("title-lg py-6 text-fg", "[margin-right:-0.26em]")}>
+            <p key={i} className={cn("title-lg py-6 text-forest", "[margin-right:-0.26em]")}>
               {lines[0]}
             </p>
           );

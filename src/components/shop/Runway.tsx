@@ -208,7 +208,7 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
           {/* Lumière et sol */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(50%_45%_at_62%_100%,rgba(0,0,0,0.07),transparent_72%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(50%_45%_at_62%_100%,rgba(11,61,42,0.16),transparent_72%)]"
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[3%] h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
 
@@ -245,14 +245,14 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
 
         <div className="mt-5 flex items-center justify-between gap-4">
           <p className="text-sm tabular-nums text-muted" aria-live="polite">
-            <span className="label">Look</span> <span className="text-fg">{pad(index + 1)}</span> / {pad(n)}
+            <span className="label">Look</span> <span className="text-forest">{pad(index + 1)}</span> / {pad(n)}
             <span className="ml-3 hidden text-faint sm:inline">Glissez ou utilisez les flèches</span>
           </p>
           <div className="flex gap-2">
-            <button type="button" onClick={() => go(-1)} aria-label="Look précédent" className="flex h-12 w-12 items-center justify-center border border-line hover:border-fg">
+            <button type="button" onClick={() => go(-1)} aria-label="Look précédent" className="flex h-12 w-12 items-center justify-center bg-night text-white transition-colors hover:bg-forest">
               <Arrow className="h-5 w-5 rotate-180" />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Look suivant" className="flex h-12 w-12 items-center justify-center border border-line hover:border-fg">
+            <button type="button" onClick={() => go(1)} aria-label="Look suivant" className="flex h-12 w-12 items-center justify-center bg-night text-white transition-colors hover:bg-forest">
               <Arrow className="h-5 w-5" />
             </button>
           </div>
@@ -300,7 +300,7 @@ function LookPanel({ look }: { look: RunwayLook }) {
   };
 
   return (
-    <div className="border border-line p-5">
+    <div className="border-t-2 border-forest bg-surface p-5">
       <p className="label text-muted">Le look, vue {look.view === "Dos" ? "de dos" : "de face"}</p>
       <div className="mt-4 flex gap-4">
         <Link href={`/produit/${p.slug}`} className="relative aspect-square w-24 shrink-0 overflow-hidden bg-surface">
@@ -337,7 +337,7 @@ function LookPanel({ look }: { look: RunwayLook }) {
                   out
                     ? "cursor-not-allowed border-line text-faint line-through"
                     : size === s
-                      ? "border-fg bg-fg text-bg"
+                      ? "border-forest bg-forest text-white"
                       : "border-line hover:border-fg/60",
                 )}
               >

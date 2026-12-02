@@ -38,10 +38,10 @@ export default async function AboutPage() {
               </p>
             ))}
           </div>
-          <p className="label mt-10 text-fg">{settings.slogan}</p>
+          <p className="label mt-10 text-forest">{settings.slogan}</p>
         </div>
 
-        <div className="grain relative flex aspect-square items-center justify-center bg-night">
+        <div className="grain relative flex aspect-square items-center justify-center bg-[radial-gradient(80%_80%_at_50%_40%,#14583d_0%,#0b3d2a_45%,#062419_100%)]">
           <Emblem title={`Emblème ${settings.brand_name}`} className="relative h-[42%] w-auto text-white" />
         </div>
       </section>
@@ -53,14 +53,14 @@ export default async function AboutPage() {
         <dl className="mt-14 grid gap-12 text-center sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v) => (
             <div key={v.title}>
-              <dt className="title-sm">{v.title}</dt>
+              <dt className="title-sm text-forest">{v.title}</dt>
               <dd className="mx-auto mt-3 max-w-[26ch] text-sm leading-relaxed text-muted">{v.text}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="mt-24 flex flex-col items-center gap-6 border-t border-line pt-20 text-center md:mt-32">
+      <section className="mt-24 flex flex-col items-center gap-6 bg-night px-5 py-20 text-center text-white md:mt-32">
         <p className="title-sm">
           {settings.drop_label} — {formatDropDate(settings.launch_date)}
         </p>

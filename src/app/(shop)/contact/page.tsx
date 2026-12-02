@@ -36,7 +36,7 @@ export default async function ContactPage() {
         </div>
 
         <aside className="md:col-span-2" aria-label="Nous joindre directement">
-          <h2 className="title-sm">Nous joindre</h2>
+          <h2 className="title-sm text-forest">Nous joindre</h2>
           {channels.length > 0 ? (
             <dl className="mt-6 space-y-5">
               {channels.map((c) => (
