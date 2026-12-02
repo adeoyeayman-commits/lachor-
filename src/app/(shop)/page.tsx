@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Emblem } from "@/components/brand/Emblem";
-import { BrandFilm } from "@/components/shop/BrandFilm";
 import { Hero } from "@/components/shop/Hero";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { Reveal } from "@/components/shop/Reveal";
@@ -27,9 +26,6 @@ export default async function HomePage() {
       <Ribbons
         items={[settings.slogan, `${settings.brand_name} Bénin`, settings.drop_label, "Discipline", "Constance", "Les légendes ne meurent jamais"]}
       />
-
-      {/* Film de marque */}
-      <BrandFilm />
 
       {/* Notre histoire : halo vert et emblème en filigrane */}
       <div className="story-glow relative overflow-hidden">
