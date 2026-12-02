@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   LACHOR — Design tokens (thème clair, minimaliste)
-   Pages blanches, encre noire, vert profond en touche discrète.
+   LACHOR — Design tokens
+   Fond sauge très pâle (moins de blanc), noir profond, vert LACHOR omniprésent :
+   bandeau vert, en-tête noir, titres de page sur aplat vert.
    ===================================================================== */
 @theme {
-  --color-bg: #ffffff;
-  --color-fg: #111111;
-  --color-muted: #66665f;       /* texte secondaire (contraste AA sur blanc) */
-  --color-faint: #73736c;       /* mentions, légendes */
-  --color-line: #e7e7e3;        /* filets et bordures */
-  --color-surface: #f4f4f2;     /* fonds de photos et cartes */
+  --color-bg: #e9efeb;          /* fond sauge très pâle : le blanc pur est réservé aux accents */
+  --color-fg: #0a0a0a;
+  --color-muted: #4c5650;       /* texte secondaire (contraste AA sur le fond) */
+  --color-faint: #58625c;       /* mentions, légendes */
+  --color-line: #c7d5cc;        /* filets et bordures, teintés de vert */
+  --color-surface: #dce6df;     /* fonds de photos et cartes */
   --color-night: #0a0a0a;       /* noir LACHOR : bandeau, pied de page */
   --color-forest: #0b3d2a;      /* vert LACHOR : boutons, sections, accents */
   --color-forest-dark: #062419; /* vert très sombre (dégradés) */
   --color-forest-bright: #43a077; /* vert lumineux, petites touches sur fond sombre */
-  --color-forest-soft: #eef3f0; /* aplats verts très légers */
-  --color-forest-line: #cfded6;
+  --color-forest-soft: #d6e4da; /* aplats verts légers */
+  --color-forest-line: #b3cbbb;
   --color-danger: #b42318;
 
   --font-sans: var(--font-montserrat), "Montserrat", "Helvetica Neue", Arial, sans-serif;
@@ -28,6 +29,7 @@
 @layer base {
   html {
     background: var(--color-bg);
+    overflow-x: clip;
     color: var(--color-fg);
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
@@ -182,21 +184,22 @@
 @utility field {
   width: 100%;
   min-height: 3rem;
-  background: #fff;
+  background: #f4f7f5;
   border: 1px solid var(--color-line);
   padding: 0.75rem 1rem;
   color: var(--color-fg);
   border-radius: 0;
   transition: border-color 150ms;
   &::placeholder {
-    color: #a3a39d;
+    color: #7b857f;
   }
   &:hover {
-    border-color: #cfcfca;
+    border-color: var(--color-forest-line);
   }
   &:focus {
     outline: none;
-    border-color: var(--color-fg);
+    border-color: var(--color-forest);
+    box-shadow: 0 0 0 1px var(--color-forest);
   }
   &[aria-invalid="true"] {
     border-color: var(--color-danger);
@@ -490,7 +493,7 @@ html.has-cursor select {
   height: 38px;
   margin: -19px 0 0 -19px;
   border-radius: 999px;
-  border: 1px solid rgb(17 17 17 / 0.45);
+  border: 1px solid rgb(67 160 119 / 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -555,7 +558,7 @@ html.has-cursor select {
 /* Visionneuse 3D de la fiche produit (Tee3D) */
 .tee3d-light {
   background:
-    radial-gradient(70% 58% at 50% 40%, #ffffff 0%, #eef3f0 52%, #d7e3dc 100%);
+    radial-gradient(70% 58% at 50% 40%, #f7faf8 0%, #dde8e1 52%, #bfd3c6 100%);
 }
 .tee3d-dark {
   background:
@@ -571,4 +574,18 @@ html.has-cursor select {
 }
 .tee3d:focus-visible {
   outline: 2px solid var(--color-forest);
+}
+
+/* Titre des pages intérieures : aplat vert pleine largeur */
+.page-band {
+  background:
+    radial-gradient(60% 120% at 50% 0%, #17603f 0%, transparent 70%),
+    linear-gradient(180deg, var(--color-forest) 0%, var(--color-forest-dark) 100%);
+}
+
+/* Section « Notre histoire » : halo vert */
+.story-glow {
+  background:
+    radial-gradient(55% 45% at 50% 35%, rgb(11 61 42 / 0.12), transparent 70%),
+    linear-gradient(180deg, var(--color-bg) 0%, #d6e4da 100%);
 }

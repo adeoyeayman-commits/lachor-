@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Emblem } from "@/components/brand/Emblem";
 import { Hero } from "@/components/shop/Hero";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { Reveal } from "@/components/shop/Reveal";
@@ -27,8 +28,10 @@ export default async function HomePage() {
         items={[settings.slogan, `${settings.brand_name} Bénin`, settings.drop_label, "Discipline", "Constance", "Les légendes ne meurent jamais"]}
       />
 
-      {/* Notre histoire */}
-      <section aria-labelledby="h-histoire" className="mx-auto max-w-[1400px] px-5 pb-24 pt-10 md:px-10 md:pb-32 md:pt-14">
+      {/* Notre histoire : halo vert et emblème en filigrane */}
+      <div className="story-glow relative overflow-hidden">
+      <Emblem className="pointer-events-none absolute left-1/2 top-[18%] h-[70vmin] w-auto -translate-x-1/2 text-forest opacity-[0.04]" />
+      <section aria-labelledby="h-histoire" className="relative mx-auto max-w-[1400px] px-5 pb-24 pt-10 md:px-10 md:pb-32 md:pt-14">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <h2 id="h-histoire" className="title-xl">
             Notre histoire
@@ -42,6 +45,7 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+      </div>
 
       {showcase && <ScrollTee product={showcase} />}
 

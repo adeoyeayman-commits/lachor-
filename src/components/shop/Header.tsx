@@ -54,8 +54,8 @@ export function Header() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 border-b bg-bg/95 backdrop-blur-md transition-colors duration-300",
-          scrolled ? "border-line" : "border-transparent",
+          "sticky top-0 z-50 border-b bg-night text-white transition-colors duration-300",
+          scrolled ? "border-forest" : "border-transparent",
         )}
       >
         <div className="relative mx-auto max-w-[1400px] px-5 md:px-10">
@@ -74,7 +74,13 @@ export function Header() {
             </button>
 
             <Link href="/" aria-label="LACHOR Bénin, accueil" className="py-1">
-              <Lockup size="md" className={cn("transition-transform duration-300 [&_svg]:text-forest", scrolled && "md:scale-90")} />
+              <Lockup
+                size="md"
+                className={cn(
+                  "transition-transform duration-300 [&_svg]:text-forest-bright [&>span:last-child]:text-white/60",
+                  scrolled && "md:scale-90",
+                )}
+              />
             </Link>
 
             <Link
@@ -85,7 +91,7 @@ export function Header() {
               <span className="label hidden md:inline">
                 Panier
                 {hydrated && count > 0 && (
-                  <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-[0.62rem] tracking-normal text-white">
+                  <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-forest-bright px-1.5 text-[0.62rem] tracking-normal text-night">
                     {count}
                   </span>
                 )}
@@ -93,7 +99,7 @@ export function Header() {
               <span className="relative md:hidden">
                 <BagIcon className="h-5 w-5" />
                 {hydrated && count > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-forest px-1 text-[0.6rem] font-semibold text-white">
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-forest-bright px-1 text-[0.6rem] font-semibold text-night">
                     {count}
                   </span>
                 )}
@@ -111,14 +117,14 @@ export function Header() {
                     aria-current={isActive(l.href) ? "page" : undefined}
                     className={cn(
                       "label relative py-1 transition-colors",
-                      isActive(l.href) ? "text-fg" : "text-muted hover:text-fg",
+                      isActive(l.href) ? "text-white" : "text-white/60 hover:text-white",
                     )}
                   >
                     {l.label}
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-0 -bottom-1 h-0.5 origin-center bg-forest transition-transform duration-300",
+                        "absolute inset-x-0 -bottom-1 h-0.5 origin-center bg-forest-bright transition-transform duration-300",
                         isActive(l.href) ? "scale-x-100" : "scale-x-0",
                       )}
                     />
@@ -134,7 +140,7 @@ export function Header() {
       <div
         id="menu-mobile"
         className={cn(
-          "fixed inset-0 z-40 bg-bg pt-28 transition-[opacity,visibility] duration-300 md:hidden",
+          "fixed inset-0 z-40 bg-night pt-28 text-white transition-[opacity,visibility] duration-300 md:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
@@ -147,14 +153,14 @@ export function Header() {
                   href={l.href}
                   tabIndex={open ? 0 : -1}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={cn("title-lg block", isActive(l.href) ? "text-fg" : "text-muted")}
+                  className={cn("title-lg block", isActive(l.href) ? "text-forest-bright" : "text-white/70")}
                 >
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-auto text-center text-xs text-faint">Paiement à la livraison</p>
+          <p className="mt-auto text-center text-xs text-white/55">Paiement à la livraison</p>
         </nav>
       </div>
     </>
