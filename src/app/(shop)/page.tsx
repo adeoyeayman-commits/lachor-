@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Hero } from "@/components/shop/Hero";
 import { ProductImage } from "@/components/shop/ProductImage";
+import { StoryText } from "@/components/shop/StoryText";
 import { getProducts, getSettings } from "@/lib/data";
 import { formatDropDate, formatPrice } from "@/lib/format";
 import { galleryImages } from "@/lib/product-utils";
@@ -10,7 +11,6 @@ export const revalidate = 60;
 export default async function HomePage() {
   const [settings, products] = await Promise.all([getSettings(), getProducts()]);
   const story = (settings.history_text || settings.brand_story).trim();
-  const paragraphs = story.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   const featured = products.slice(0, 3);
 
   return (
@@ -24,12 +24,8 @@ export default async function HomePage() {
             Notre histoire
           </h2>
           <span aria-hidden="true" className="mt-8 h-10 w-px bg-line" />
-          <div className="mt-8 space-y-6 text-[0.98rem] leading-[1.9] text-muted">
-            {paragraphs.map((p, i) => (
-              <p key={i} className="whitespace-pre-line">
-                {p}
-              </p>
-            ))}
+          <div className="mt-8">
+            <StoryText text={story} />
           </div>
           <Link href="/a-propos" className="btn btn-ghost mt-12">
             En savoir plus
