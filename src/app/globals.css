@@ -138,6 +138,21 @@
   }
 }
 
+/* Défilé : position de chaque mannequin (variables posées par le composant Runway) */
+[data-runway-item] {
+  left: var(--x-m);
+  opacity: var(--o-m);
+  transform: translateX(-50%) scale(var(--s-m));
+  filter: blur(var(--b));
+}
+@media (min-width: 1024px) {
+  [data-runway-item] {
+    left: var(--x-d);
+    opacity: var(--o-d);
+    transform: translateX(-50%) scale(var(--s-d));
+  }
+}
+
 /* Entrée du hero : le mot LACHOR monte depuis le bas, une seule fois */
 @keyframes rise {
   from {
