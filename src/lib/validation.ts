@@ -64,7 +64,7 @@ const hex = z
 const imageUrl = z
   .string()
   .trim()
-  .refine((v) => v.startsWith("/") || /^https:\/\//.test(v), "Lien d’image invalide.");
+  .refine((v) => v.startsWith("/") || /^https:\/\//.test(v), "Lien de photo ou de vidéo invalide.");
 
 export const productSchema = z
   .object({
@@ -135,7 +135,7 @@ export const settingsSchema = z.object({
     .string()
     .trim()
     .max(500)
-    .refine((v) => v === "" || v.startsWith("/") || /^https:\/\//.test(v), "Lien d’image invalide."),
+    .refine((v) => v === "" || v.startsWith("/") || /^https:\/\//.test(v), "Lien de photo ou de vidéo invalide."),
   contact_phone: z.string().trim().max(40),
   contact_whatsapp: z.string().trim().max(40),
   contact_email: z.union([z.literal(""), z.string().trim().email("Adresse e-mail invalide.")]),

@@ -88,13 +88,16 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         </div>
       </Section>
 
-      <Section title="Photo d’accueil">
-        <p className="mb-4 text-sm text-muted">Photo éditoriale plein écran. Format paysage conseillé (au moins 2400 px de large), sujet plutôt en haut ou à droite.</p>
+      <Section title="Photo ou vidéo d’accueil">
+        <p className="mb-4 text-sm text-muted">
+          Photo ou vidéo éditoriale plein écran. Format paysage conseillé (au moins 2400 px de large pour une photo, 1920 px pour une vidéo), sujet plutôt en haut ou à droite. La vidéo se lance toute seule, sans le son et en boucle.
+        </p>
         <ImageUploader
           images={values.hero_image_url ? [values.hero_image_url] : []}
           onChange={(imgs) => set("hero_image_url", imgs[imgs.length - 1] ?? "")}
           folder="hero"
           max={1}
+          allowVideo
           error={errors.hero_image_url}
         />
       </Section>

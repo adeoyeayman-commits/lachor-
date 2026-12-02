@@ -3,21 +3,38 @@
 import { useRef, useState } from "react";
 import { ProductImage } from "@/components/shop/ProductImage";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
+import { isVideoUrl } from "@/lib/format";
 
 const BUCKET = "product-images";
 const MAX_SIZE = 8 * 1024 * 1024; // 8 Mo
+const MAX_VIDEO_SIZE = 50 * 1024 * 1024; // 50 Mo (limite par fichier du plan gratuit Supabase)
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp", "image/avif"];
+const ACCEPTED_VIDEO = ["video/mp4", "video/webm", "video/quicktime"];
+const VIDEO_EXT: Record<string, string> = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+
+/** Type du fichier, déduit de l'extension si le téléphone ne le fournit pas */
+function mimeOf(file: File): string {
+  if (file.type) return file.type;
+  const ext = file.name.split(".").pop()?.toLowerCase();
+  return ext === "mp4" || ext === "m4v" ? "video/mp4" : ext === "webm" ? "video/webm" : ext === "mov" ? "video/quicktime" : "";
+}
 
 /** Envoie un fichier vers Supabase Storage et renvoie son URL publique */
-export async function uploadImage(file: File, folder: string): Promise<string> {
-  if (!ACCEPTED.includes(file.type)) throw new Error(`${file.name} : format non accepté (JPG, PNG, WebP ou AVIF).`);
-  if (file.size > MAX_SIZE) throw new Error(`${file.name} : fichier trop lourd (8 Mo maximum).`);
+export async function uploadImage(file: File, folder: string, allowVideo = false): Promise<string> {
+  const type = mimeOf(file);
+  const video = allowVideo && ACCEPTED_VIDEO.includes(type);
+  if (!video && !ACCEPTED.includes(type)) {
+    throw new Error(`${file.name} : format non accepté (${allowVideo ? "JPG, PNG, WebP, AVIF, MP4, WebM ou MOV" : "JPG, PNG, WebP ou AVIF"}).`);
+  }
+  if (video && file.size > MAX_VIDEO_SIZE) throw new Error(`${file.name} : vidéo trop lourde (50 Mo maximum).`);
+  if (!video && file.size > MAX_SIZE) throw new Error(`${file.name} : fichier trop lourd (8 Mo maximum).`);
   const supabase = createBrowserSupabase();
-  const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+  // Pour une vidéo, l'extension doit être fiable : c'est elle qui fait afficher un lecteur vidéo sur le site
+  const ext = video ? VIDEO_EXT[type] : file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
     cacheControl: "31536000",
-    contentType: file.type,
+    contentType: type,
     upsert: false,
   });
   if (error) throw new Error(`${file.name} : envoi impossible (${error.message}).`);
@@ -30,9 +47,11 @@ type Props = {
   folder: string;
   max?: number;
   error?: string;
+  /** Accepte aussi les vidéos (MP4, WebM, MOV) */
+  allowVideo?: boolean;
 };
 
-export function ImageUploader({ images, onChange, folder, max = 12, error }: Props) {
+export function ImageUploader({ images, onChange, folder, max = 12, error, allowVideo = false }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -45,7 +64,7 @@ export function ImageUploader({ images, onChange, folder, max = 12, error }: Pro
     const errors: string[] = [];
     for (const file of Array.from(files).slice(0, max - images.length)) {
       try {
-        added.push(await uploadImage(file, folder));
+        added.push(await uploadImage(file, folder, allowVideo));
       } catch (e) {
         errors.push((e as Error).message);
       }
@@ -71,7 +90,11 @@ export function ImageUploader({ images, onChange, folder, max = 12, error }: Pro
           {images.map((src, i) => (
             <li key={src} className="border border-line">
               <div className="relative aspect-square bg-surface">
-                <ProductImage src={src} alt={`Photo ${i + 1}`} sizes="160px" />
+                {isVideoUrl(src) ? (
+                  <video src={src} muted loop playsInline autoPlay preload="metadata" aria-label={`Vidéo ${i + 1}`} className="absolute inset-0 h-full w-full object-cover" />
+                ) : (
+                  <ProductImage src={src} alt={`Photo ${i + 1}`} sizes="160px" />
+                )}
                 {i === 0 && <span className="absolute left-1 top-1 bg-bg px-1.5 py-0.5 text-[0.65rem]">Principale</span>}
               </div>
               <div className="grid grid-cols-3 text-xs">
@@ -92,7 +115,7 @@ export function ImageUploader({ images, onChange, folder, max = 12, error }: Pro
       <input
         ref={input}
         type="file"
-        accept={ACCEPTED.join(",")}
+        accept={(allowVideo ? [...ACCEPTED, ...ACCEPTED_VIDEO] : ACCEPTED).join(",")}
         multiple
         className="sr-only"
         id={`upload-${folder}`}
@@ -104,9 +127,13 @@ export function ImageUploader({ images, onChange, folder, max = 12, error }: Pro
         className="btn btn-ghost min-h-11 cursor-pointer px-4 text-[0.72rem]"
         aria-disabled={busy || images.length >= max}
       >
-        {busy ? "Envoi en cours…" : "Ajouter des photos"}
+        {busy ? "Envoi en cours…" : allowVideo ? (max === 1 ? "Ajouter une photo ou une vidéo" : "Ajouter des photos ou vidéos") : "Ajouter des photos"}
       </label>
-      <p className="mt-2 text-xs text-faint">JPG, PNG, WebP ou AVIF, 8 Mo maximum. Format carré conseillé (ex : 1600 × 1600 px).</p>
+      <p className="mt-2 text-xs text-faint">
+        {allowVideo
+          ? "Photo : JPG, PNG, WebP ou AVIF, 8 Mo maximum. Vidéo : MP4 conseillé (WebM ou MOV aussi), 50 Mo maximum, courte et sans son."
+          : "JPG, PNG, WebP ou AVIF, 8 Mo maximum. Format carré conseillé (ex : 1600 × 1600 px)."}
+      </p>
       {(message || error) && <p className="mt-2 text-sm text-danger">{message ?? error}</p>}
     </div>
   );

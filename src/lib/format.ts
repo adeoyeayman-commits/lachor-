@@ -69,3 +69,8 @@ export function whatsappLink(phone: string, text?: string): string {
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
 }
+
+/** Vrai si le lien pointe vers une vidéo (MP4, WebM, MOV) */
+export function isVideoUrl(url: string): boolean {
+  return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url);
+}

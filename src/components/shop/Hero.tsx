@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Emblem3D } from "./Emblem3D";
 import { Parallax } from "./Parallax";
-import { formatDropDate } from "@/lib/format";
+import { formatDropDate, isVideoUrl } from "@/lib/format";
 import type { Settings } from "@/lib/types";
 import { Countdown } from "./Countdown";
+import { HeroVideo } from "./HeroVideo";
 
 /** Bannière d'accueil : noire, centrée, emblème + slogan en capitales fines */
 export function Hero({ settings }: { settings: Settings }) {
@@ -14,7 +15,9 @@ export function Hero({ settings }: { settings: Settings }) {
 
   return (
     <section data-fx-skip aria-label="Lancement" className="grain relative flex min-h-[82svh] touch-pan-y items-center justify-center overflow-hidden bg-night text-white">
-      {settings.hero_image_url ? (
+      {settings.hero_image_url && isVideoUrl(settings.hero_image_url) ? (
+        <HeroVideo src={settings.hero_image_url} />
+      ) : settings.hero_image_url ? (
         <>
           <Image
             src={settings.hero_image_url}
