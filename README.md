@@ -150,6 +150,7 @@ Pour retirer un accès : `delete from public.admin_users where user_id = (select
 2. Sur https://vercel.com : **Add New → Project** → importez le dépôt.
 3. Dans **Environment Variables**, ajoutez les 4 variables de `.env.example` :
    - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `ORDER_SERVER_SECRET`
+   - `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (notifications de commande, voir `.env.example`)
    - `NEXT_PUBLIC_SITE_URL` = l'adresse finale, ex. `https://lachor.com`
 4. **Deploy**.
 5. Nom de domaine : Vercel → **Settings → Domains** → ajoutez votre domaine et suivez les instructions DNS.
@@ -198,3 +199,14 @@ Titres et descriptions par page, Open Graph (aperçus WhatsApp / réseaux sociau
 - [ ] Passer une commande test de bout en bout, puis l'annuler (vérifie aussi la remise en stock)
 - [ ] Tester sur un iPhone et un Android
 - [ ] Option : décocher « Commandes ouvertes » jusqu'au 11.12.2026 pour présenter la collection sans accepter de commandes
+
+## Notifications de commande
+
+À chaque commande (et à chaque message de contact), une notification est envoyée aux appareils
+des administrateurs. Pour activer un appareil : **Admin → Tableau de bord → « Activer les notifications »**.
+
+- **Android / ordinateur** : directement depuis Chrome, Edge ou Firefox.
+- **iPhone (iOS 16.4+)** : dans Safari, Partager → « Sur l’écran d’accueil », ouvrez « LACHOR Admin »
+  depuis l’écran d’accueil, connectez-vous, puis activez.
+
+Les appareils sont enregistrés dans la table `push_subscriptions` ; un appareil désinstallé est retiré automatiquement.

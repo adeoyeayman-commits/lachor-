@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { isSupabaseConfigured } from "@/lib/env";
+import { notifyNewMessage } from "@/lib/notify";
 import { createPublicClient } from "@/lib/supabase/public";
 import { contactSchema, fieldErrors } from "@/lib/validation";
 
@@ -61,5 +62,6 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       message: "Le formulaire est momentanément indisponible. Contactez-nous directement par WhatsApp ou par téléphone (coordonnées à côté).",
     };
   }
+  await notifyNewMessage(parsed.data.name, parsed.data.message).catch(() => {});
   return { status: "sent" };
 }

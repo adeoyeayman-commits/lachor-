@@ -635,3 +635,50 @@ begin
 end $$;
 revoke all on function public.submit_contact_secure(text, text, text, text, text) from public;
 grant execute on function public.submit_contact_secure(text, text, text, text, text) to anon, authenticated, service_role;
+-- ---------------------------------------------------------------------
+-- Notifications de commande (Web Push) : appareils des administrateurs
+-- ---------------------------------------------------------------------
+create table if not exists public.push_subscriptions (
+  id         uuid primary key default gen_random_uuid(),
+  endpoint   text not null unique check (char_length(endpoint) between 20 and 1000 and endpoint like 'https://%'),
+  p256dh     text not null check (char_length(p256dh) between 20 and 200),
+  auth       text not null check (char_length(auth) between 8 and 100),
+  device     text check (char_length(device) <= 200),
+  user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+alter table public.push_subscriptions enable row level security;
+
+drop policy if exists "push_admin_read" on public.push_subscriptions;
+create policy "push_admin_read" on public.push_subscriptions
+  for select to authenticated using (public.is_admin());
+drop policy if exists "push_admin_insert" on public.push_subscriptions;
+create policy "push_admin_insert" on public.push_subscriptions
+  for insert to authenticated with check (public.is_admin() and user_id = auth.uid());
+drop policy if exists "push_admin_update" on public.push_subscriptions;
+create policy "push_admin_update" on public.push_subscriptions
+  for update to authenticated using (public.is_admin()) with check (public.is_admin() and user_id = auth.uid());
+drop policy if exists "push_admin_delete" on public.push_subscriptions;
+create policy "push_admin_delete" on public.push_subscriptions
+  for delete to authenticated using (public.is_admin());
+
+-- Lecture et nettoyage côté serveur (au moment d'une commande), protégés par le secret serveur
+create or replace function public.get_push_subscriptions(p_secret text)
+returns table (endpoint text, p256dh text, auth text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  perform private.check_server_secret(p_secret);
+  return query select s.endpoint, s.p256dh, s.auth from public.push_subscriptions s;
+end $$;
+revoke all on function public.get_push_subscriptions(text) from public;
+grant execute on function public.get_push_subscriptions(text) to anon, authenticated, service_role;
+
+create or replace function public.delete_push_subscription(p_secret text, p_endpoint text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform private.check_server_secret(p_secret);
+  delete from public.push_subscriptions where endpoint = p_endpoint;
+end $$;
+revoke all on function public.delete_push_subscription(text, text) from public;
+grant execute on function public.delete_push_subscription(text, text) to anon, authenticated, service_role;

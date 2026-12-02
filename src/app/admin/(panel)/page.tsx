@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/AdminHeading";
+import { PushSetup } from "@/components/admin/PushSetup";
 import { StatusBadge } from "@/components/admin/StatusBadge";
+import { vapidPublicKey } from "@/lib/webpush";
 import { requireAdmin } from "@/lib/admin";
 import { formatDateTime, formatPrice } from "@/lib/format";
 import type { Order } from "@/lib/types";
@@ -18,7 +20,7 @@ type Stats = {
 
 export default async function DashboardPage() {
   const { supabase } = await requireAdmin();
-  const [{ data: stats }, { data: recent }, { data: lowStock }, { count: newMessages }] = await Promise.all([
+  const [{ data: stats }, { data: recent }, { data: lowStock }, { count: newMessages }, { count: pushDevices }] = await Promise.all([
     supabase.rpc("admin_stats"),
     supabase
       .from("orders")
@@ -32,6 +34,7 @@ export default async function DashboardPage() {
       .order("stock", { ascending: true })
       .limit(10),
     supabase.from("contact_messages").select("id", { count: "exact", head: true }).eq("handled", false),
+    supabase.from("push_subscriptions").select("id", { count: "exact", head: true }),
   ]);
 
   const s = (stats ?? {}) as Partial<Stats>;
@@ -48,6 +51,8 @@ export default async function DashboardPage() {
   return (
     <>
       <AdminHeading title="Tableau de bord" />
+
+      <PushSetup publicKey={vapidPublicKey()} devices={pushDevices ?? 0} />
 
       {(newMessages ?? 0) > 0 && (
         <Link href="/admin/messages" className="mb-4 block border border-fg/30 p-4 text-sm hover:bg-surface">

@@ -30,7 +30,11 @@ const nextConfig: NextConfig = {
     return [{ source: "/collection", destination: "/produits", permanent: true }];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Service worker des notifications : toujours la dernière version
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
+    ];
   },
 };
 

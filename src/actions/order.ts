@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { DEMO_PRODUCTS } from "@/lib/defaults";
 import { isSupabaseConfigured } from "@/lib/env";
 import { lineKey } from "@/lib/cart";
+import { notifyNewOrder } from "@/lib/notify";
 import { createPublicClient } from "@/lib/supabase/public";
 import { cartSchema, checkoutSchema, fieldErrors } from "@/lib/validation";
 
@@ -169,6 +170,9 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
     if (error) console.error("[place_order]", error.message);
     return { status: "error", message: describeDbError(error?.message ?? "") };
   }
+
+  // Prévient l'administrateur sur son téléphone (jamais bloquant, 6 s maximum)
+  await notifyNewOrder(String(data.token)).catch(() => {});
 
   redirect(`/commande/confirmation/${data.token}`);
 }
