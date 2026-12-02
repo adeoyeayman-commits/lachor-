@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Emblem } from "@/components/brand/Emblem";
 import { Lockup } from "@/components/brand/Lockup";
 import { InstagramIcon, TikTokIcon } from "@/components/ui/Icons";
 import { whatsappLink } from "@/lib/format";
@@ -13,8 +14,10 @@ export function Footer({ settings }: { settings: Settings }) {
   ].filter(Boolean) as { href: string; label: string; Icon: typeof InstagramIcon }[];
 
   return (
-    <footer className="mt-auto bg-night text-white">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 text-center sm:grid-cols-3 sm:text-left md:px-10 md:py-20">
+    <footer className="relative mt-auto overflow-hidden bg-night text-white">
+      {/* Grand emblème en filigrane */}
+      <Emblem className="pointer-events-none absolute -right-24 top-1/2 h-[140%] w-auto -translate-y-1/2 text-white/[0.035] md:-right-10" />
+      <div className="relative mx-auto grid max-w-[1400px] gap-12 px-5 py-16 text-center sm:grid-cols-3 sm:text-left md:px-10 md:py-20">
         <nav aria-label="La maison">
           <h2 className="title-sm text-forest-bright">La maison</h2>
           <ul className="mt-5 space-y-3 text-sm">
@@ -90,7 +93,7 @@ export function Footer({ settings }: { settings: Settings }) {
           )}
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-4 px-5 py-8 md:flex-row md:justify-between md:px-10">
           <Lockup size="sm" className="[&_svg]:text-forest-bright [&>span:last-child]:text-white/50" />
           <p className="text-xs text-white/45">© {year} {settings.brand_name}. Tous droits réservés.</p>

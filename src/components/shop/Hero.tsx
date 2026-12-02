@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Emblem3D } from "./Emblem3D";
+import { Parallax } from "./Parallax";
 import { formatDropDate } from "@/lib/format";
 import type { Settings } from "@/lib/types";
 import { Countdown } from "./Countdown";
@@ -34,7 +35,10 @@ export function Hero({ settings }: { settings: Settings }) {
       )}
 
       <div className="relative flex flex-col items-center px-5 py-20 text-center">
-        <Emblem3D title={`Emblème ${settings.brand_name}`} className="animate-emblem aspect-square h-[clamp(96px,17svh,170px)]" />
+        <Parallax speed={180}>
+          <Emblem3D title={`Emblème ${settings.brand_name}`} className="animate-emblem aspect-square h-[clamp(96px,17svh,170px)]" />
+        </Parallax>
+        <Parallax speed={90} fade={1.3} className="flex flex-col items-center">
 
         <h1 className="animate-fade-up mt-10 font-light uppercase leading-[1.25] tracking-[0.3em] [margin-right:-0.3em] text-[clamp(1.55rem,5.2vw,3.6rem)]">
           {lines.map((l, i) => (
@@ -57,6 +61,12 @@ export function Hero({ settings }: { settings: Settings }) {
             <Countdown target={settings.launch_date} className="ml-1.5 text-white/85" />
           </p>
         </div>
+        </Parallax>
+      </div>
+      {/* Indication de défilement */}
+      <div aria-hidden="true" className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-white/50">
+        <span className="label text-[0.55rem]">Défiler</span>
+        <span className="scroll-cue h-10 w-px bg-white/40" />
       </div>
     </section>
   );

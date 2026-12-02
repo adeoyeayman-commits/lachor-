@@ -9,6 +9,7 @@ import { cn, formatDropDate, formatPrice } from "@/lib/format";
 import { galleryImages, imageForColor, LOW_STOCK_THRESHOLD, stockFor, stockForColor } from "@/lib/product-utils";
 import type { Product, Settings } from "@/lib/types";
 import { ProductImage } from "./ProductImage";
+import { TiltCard } from "./TiltCard";
 
 type Props = {
   product: Product;
@@ -87,17 +88,19 @@ export function ProductView({ product, settings, initialColor }: Props) {
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       {/* Galerie */}
       <div className="lg:col-span-7">
-        <div className="relative aspect-square overflow-hidden bg-surface [perspective:1400px]">
-          {/* Retournement 3D à chaque changement de photo (devant / dos) */}
-          <div key={images[imageIndex]} className="animate-flip absolute inset-0">
-            <ProductImage
-              src={images[imageIndex]}
-              alt={`${product.name}${color ? `, coloris ${color}` : ""}`}
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              priority
-            />
+        <TiltCard max={6}>
+          <div className="relative aspect-square overflow-hidden bg-surface [perspective:1400px]">
+            {/* Retournement 3D à chaque changement de photo (devant / dos) */}
+            <div key={images[imageIndex]} className="animate-flip absolute inset-0">
+              <ProductImage
+                src={images[imageIndex]}
+                alt={`${product.name}${color ? `, coloris ${color}` : ""}`}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                priority
+              />
+            </div>
           </div>
-        </div>
+        </TiltCard>
         {images.length > 1 && (
           <div className="mt-3 grid grid-cols-5 gap-2 md:grid-cols-6" role="group" aria-label="Photos du produit">
             {images.map((src, i) => (

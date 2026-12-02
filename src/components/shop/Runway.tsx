@@ -194,6 +194,7 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
         <div
           ref={stageRef}
           role="group"
+          data-cursor="drag"
           aria-roledescription="carrousel"
           aria-label={`Look ${pad(index + 1)} sur ${pad(n)}`}
           tabIndex={0}
@@ -207,6 +208,10 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
           onPointerCancel={endDrag}
           className="relative h-[clamp(420px,68svh,720px)] cursor-grab touch-pan-y select-none overflow-hidden outline-offset-4 [perspective:1400px] [perspective-origin:62%_70%] active:cursor-grabbing"
         >
+          {/* Piste en perspective */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-[-30%] bottom-0 h-[38%] [perspective:600px]">
+            <div className="runway-floor absolute inset-0 origin-bottom" />
+          </div>
           {/* Lumière et sol */}
           <div
             aria-hidden="true"

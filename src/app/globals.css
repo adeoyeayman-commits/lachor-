@@ -311,7 +311,230 @@
   backface-visibility: hidden;
 }
 
+/* ---------------------------------------------------------------------
+   Ouverture cinématique (rideau vert)
+   --------------------------------------------------------------------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(60% 50% at 50% 45%, #14583d 0%, var(--color-forest) 45%, var(--color-forest-dark) 100%);
+  animation: intro-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.25s forwards;
+  cursor: pointer;
+}
+.intro-emblem {
+  animation: intro-emblem 0.9s var(--ease-out-expo) 0.05s both;
+}
+.intro-word span {
+  display: inline-block;
+  animation: intro-letter 0.7s var(--ease-out-expo) both;
+}
+.intro-sub {
+  animation: fade 0.6s ease 0.85s both;
+}
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: intro-out 0.5s ease 1.15s forwards;
+}
+@keyframes intro-emblem {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateY(-90deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) rotateY(0) scale(1);
+  }
+}
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotateX(-70deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+html.no-intro .intro {
+  display: none;
+}
+
+/* Indication de défilement */
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Rubans défilants */
+@keyframes ribbon-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ribbon-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.ribbon-left {
+  animation: ribbon-left 40s linear infinite;
+}
+.ribbon-right {
+  animation: ribbon-right 46s linear infinite;
+}
+
+/* Piste du défilé : sol en perspective */
+.runway-floor {
+  transform: rotateX(74deg);
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgb(11 61 42 / 0.35) 49.8%, rgb(11 61 42 / 0.35) 50.2%, transparent 50.4%),
+    repeating-linear-gradient(90deg, rgb(11 61 42 / 0.12) 0 1px, transparent 1px 90px),
+    repeating-linear-gradient(0deg, rgb(11 61 42 / 0.12) 0 1px, transparent 1px 70px),
+    linear-gradient(0deg, rgb(11 61 42 / 0.1), transparent);
+  -webkit-mask-image: linear-gradient(0deg, #000 30%, transparent);
+  mask-image: linear-gradient(0deg, #000 30%, transparent);
+}
+
+/* Entrée de chaque page */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translateY(24px) rotateX(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-enter {
+  animation: page-in 0.9s var(--ease-out-expo) both;
+  transform-origin: 50% 0;
+}
+
+/* ---------------------------------------------------------------------
+   Curseur LACHOR (ordinateur)
+   --------------------------------------------------------------------- */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor label,
+html.has-cursor [role="button"] {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
+  cursor: auto;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor-dot[data-visible="true"],
+.cursor-ring[data-visible="true"] {
+  opacity: 1;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--color-forest-bright);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
+}
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 999px;
+  border: 1px solid rgb(17 17 17 / 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.3s,
+    width 0.35s var(--ease-out-expo),
+    height 0.35s var(--ease-out-expo),
+    margin 0.35s var(--ease-out-expo),
+    background-color 0.35s,
+    border-color 0.35s;
+}
+.cursor-ring[data-mode="link"] {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: var(--color-forest-bright);
+  background: rgb(67 160 119 / 0.12);
+}
+.cursor-ring[data-mode="view"],
+.cursor-ring[data-mode="drag"] {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-color: transparent;
+  background: var(--color-forest);
+}
+.cursor-ring[data-pressed="true"] {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+}
+.cursor-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-right: -0.22em;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
   html {
     scroll-behavior: auto;
   }
