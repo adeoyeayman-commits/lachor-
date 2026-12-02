@@ -10,7 +10,7 @@ export default async function NewProductPage() {
   await requireAdmin();
   return (
     <>
-      <Link href="/admin/produits" className="text-sm text-fog underline underline-offset-4 hover:text-paper">
+      <Link href="/admin/produits" className="text-sm text-muted underline underline-offset-4 hover:text-fg">
         Tous les produits
       </Link>
       <div className="mt-4">

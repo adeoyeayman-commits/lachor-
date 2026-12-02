@@ -26,8 +26,9 @@ lachor/
 ├── src/
 │   ├── app/
 │   │   ├── (shop)/                     ← pages publiques
-│   │   │   ├── page.tsx                  Accueil
-│   │   │   ├── collection/               Catalogue + filtre couleur
+│   │   │   ├── page.tsx                  Accueil (bannière, Notre histoire, Drop 01)
+│   │   │   ├── produits/                 Défilé des looks + catalogue filtrable
+│   │   │   ├── contact/                  Formulaire (messages dans l'admin)
 │   │   │   ├── produit/[slug]/           Page produit
 │   │   │   ├── a-propos/                 À propos
 │   │   │   ├── panier/                   Panier
@@ -132,7 +133,8 @@ Pour retirer un accès : `delete from public.admin_users where user_id = (select
 - **Tableau de bord** : total des commandes, en attente, confirmées, expédiées, livrées, chiffre d'affaires des commandes livrées, stocks faibles.
 - **Commandes** : liste, filtre par statut, recherche (numéro, nom, téléphone), fiche détaillée avec coordonnées, lien d'appel et WhatsApp, produits, changement de statut avec note, annulation, historique.
 - **Produits** : ajouter, modifier, supprimer ; photos (envoi direct, réordonnables, la 1re est la principale) ; prix ; couleurs (avec photo associée) ; tailles ; tableau de stock couleur × taille ; visible/masqué.
-- **Paramètres** : nom, slogan, texte de marque, nom du drop, date de lancement, ouverture des commandes, photo d'accueil, frais et infos de livraison, téléphone, WhatsApp, e-mail, adresse, Instagram, TikTok.
+- **Messages** : demandes envoyées depuis la page Contact (à traiter / traités).
+- **Paramètres** : nom, slogan, texte « Notre histoire » (accueil), texte de marque (À propos), nom du drop, date de lancement, ouverture des commandes, photo d'accueil, frais et infos de livraison, téléphone, WhatsApp, e-mail, adresse, Instagram, TikTok.
 
 **Cycle d'une commande** : *En attente* (le client vient de commander) → *Confirmée* (vous l'avez appelé) → *Expédiée* → *Livrée* (encaissée, comptée dans le chiffre d'affaires). *Annulée* remet le stock en vente et est définitive.
 
@@ -161,7 +163,7 @@ Après chaque modification du code poussée sur GitHub, Vercel redéploie automa
 
 | Élément | Où | Comment |
 |---|---|---|
-| **Logo** | `public/brand/` + `src/components/brand/Logo.tsx` | Déposez votre logo blanc (SVG ou PNG transparent) et renseignez `CUSTOM_LOGO_SRC = "/brand/votre-logo.svg"` |
+| **Logo** | `src/components/brand/Emblem.tsx` (emblème vectoriel) et `Lockup.tsx` (emblème + LACHOR + BÉNIN) | Déjà en place à partir du logo officiel |
 | **Photo d'accueil** | Admin → Paramètres → Photo d'accueil | Photo éditoriale paysage, 2400 px de large minimum |
 | **Produits provisoires** (Modèle 01 à 04) | Admin → Produits | Modifiez-les ou supprimez-les et créez vos vrais modèles (noms, descriptions, photos carrées, couleurs, stocks) |
 | **Frais de livraison** | Admin → Paramètres | **1 000 FCFA est une valeur provisoire** |

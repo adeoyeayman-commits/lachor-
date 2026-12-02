@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "1mb",
     },
   },
+  async redirects() {
+    return [{ source: "/collection", destination: "/produits", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

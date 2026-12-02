@@ -107,7 +107,7 @@ export function ProductView({ product, settings, initialColor }: Props) {
                 aria-pressed={i === imageIndex}
                 className={cn(
                   "relative aspect-square overflow-hidden bg-surface outline-offset-2 transition-opacity",
-                  i === imageIndex ? "opacity-100 ring-1 ring-paper" : "opacity-50 hover:opacity-100",
+                  i === imageIndex ? "opacity-100 ring-1 ring-fg" : "opacity-50 hover:opacity-100",
                 )}
               >
                 <ProductImage src={src} alt="" sizes="120px" />
@@ -120,14 +120,14 @@ export function ProductView({ product, settings, initialColor }: Props) {
       {/* Informations et achat */}
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          <h1 className="font-display text-[clamp(2.25rem,5vw,3.75rem)] uppercase leading-[0.95]">{product.name}</h1>
-          <p className="mt-4 text-xl">{formatPrice(product.price)}</p>
+          <h1 className="title-lg">{product.name}</h1>
+          <p className="mt-4 text-lg font-light">{formatPrice(product.price)}</p>
 
           {/* Couleur */}
           <fieldset ref={colorGroup} className="mt-10" aria-describedby={errors.color ? "err-color" : undefined}>
             <legend className="flex w-full justify-between text-sm">
-              <span className="font-semibold">Couleur</span>
-              <span className="text-fog">{color ?? "À choisir"}</span>
+              <span className="label">Couleur</span>
+              <span className="text-muted">{color ?? "À choisir"}</span>
             </legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {product.colors.map((c) => {
@@ -136,9 +136,9 @@ export function ProductView({ product, settings, initialColor }: Props) {
                   <label
                     key={c.name}
                     className={cn(
-                      "relative flex min-h-12 cursor-pointer items-center gap-3 border px-4 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-paper",
-                      color === c.name ? "border-paper bg-forest" : "border-line hover:border-paper/60",
-                      none && "text-smoke",
+                      "relative flex min-h-12 cursor-pointer items-center gap-3 border px-4 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg",
+                      color === c.name ? "border-fg" : "border-line hover:border-fg/60",
+                      none && "text-faint",
                     )}
                   >
                     <input
@@ -151,7 +151,7 @@ export function ProductView({ product, settings, initialColor }: Props) {
                     />
                     <span
                       aria-hidden="true"
-                      className="h-4 w-4 rounded-full border border-white/40"
+                      className="h-4 w-4 rounded-full border border-black/40"
                       style={{ backgroundColor: c.hex }}
                     />
                     {c.name}
@@ -170,8 +170,8 @@ export function ProductView({ product, settings, initialColor }: Props) {
           {/* Taille */}
           <fieldset ref={sizeGroup} className="mt-8" aria-describedby={errors.size ? "err-size" : undefined}>
             <legend className="flex w-full justify-between text-sm">
-              <span className="font-semibold">Taille</span>
-              <span className="text-fog">{size ?? "À choisir"}</span>
+              <span className="label">Taille</span>
+              <span className="text-muted">{size ?? "À choisir"}</span>
             </legend>
             <div className="mt-3 grid grid-cols-5 gap-2">
               {product.sizes.map((s) => {
@@ -180,12 +180,12 @@ export function ProductView({ product, settings, initialColor }: Props) {
                   <label
                     key={s}
                     className={cn(
-                      "relative flex min-h-12 items-center justify-center border text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-paper",
+                      "relative flex min-h-12 items-center justify-center border text-xs font-medium tracking-[0.1em] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg",
                       soldOut
-                        ? "cursor-not-allowed border-line text-smoke line-through"
+                        ? "cursor-not-allowed border-line text-faint line-through"
                         : size === s
-                          ? "cursor-pointer border-paper bg-paper text-ink"
-                          : "cursor-pointer border-line hover:border-paper/60",
+                          ? "cursor-pointer border-fg bg-fg text-bg"
+                          : "cursor-pointer border-line hover:border-fg/60",
                     )}
                   >
                     <input
@@ -216,7 +216,7 @@ export function ProductView({ product, settings, initialColor }: Props) {
               aria-hidden="true"
               className={cn(
                 "h-2 w-2 rounded-full",
-                stock === null ? "bg-smoke" : stock === 0 ? "bg-danger" : stock <= LOW_STOCK_THRESHOLD ? "bg-amber-300" : "bg-emerald-400",
+                stock === null ? "bg-faint" : stock === 0 ? "bg-danger" : stock <= LOW_STOCK_THRESHOLD ? "bg-amber-300" : "bg-emerald-400",
               )}
             />
             {stock === null
@@ -263,30 +263,30 @@ export function ProductView({ product, settings, initialColor }: Props) {
             </button>
           </div>
           {!settings.orders_open && (
-            <p className="mt-3 text-sm text-fog">
+            <p className="mt-3 text-sm text-muted">
               Les commandes ouvrent le {formatDropDate(settings.launch_date)}. Vous pouvez déjà préparer votre panier.
             </p>
           )}
 
           {product.description && (
             <div className="mt-10 border-t border-line pt-8">
-              <h2 className="text-sm font-semibold">Description</h2>
-              <p className="mt-3 whitespace-pre-line text-[0.95rem] text-fog">{product.description}</p>
+              <h2 className="label">Description</h2>
+              <p className="mt-3 whitespace-pre-line text-[0.95rem] text-muted">{product.description}</p>
             </div>
           )}
 
           <div className="mt-8 border-t border-line pt-8">
-            <h2 className="flex items-center gap-2 text-sm font-semibold">
+            <h2 className="label flex items-center gap-2">
               <TruckIcon className="h-5 w-5" />
               Livraison et paiement
             </h2>
-            <ul className="mt-3 space-y-2 text-[0.95rem] text-fog">
+            <ul className="mt-3 space-y-2 text-[0.95rem] text-muted">
               <li>Paiement à la livraison, rien à payer en ligne.</li>
               <li>Frais de livraison : {formatPrice(settings.delivery_fee)}.</li>
               {settings.delivery_info && <li className="whitespace-pre-line">{settings.delivery_info}</li>}
             </ul>
-            <Link href="/collection" className="mt-6 inline-block text-sm text-paper underline underline-offset-4 hover:text-fog">
-              Retour à la collection
+            <Link href="/produits" className="mt-6 inline-block text-sm text-fg underline underline-offset-4 hover:text-muted">
+              Retour aux produits
             </Link>
           </div>
         </div>

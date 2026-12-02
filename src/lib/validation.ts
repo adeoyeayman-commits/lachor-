@@ -31,6 +31,22 @@ export const checkoutSchema = z.object({
 
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 
+export const contactSchema = z
+  .object({
+    name: trimmed(2, 100, "Indiquez votre nom."),
+    phone: z
+      .string()
+      .trim()
+      .transform((v) => v.replace(/[\s.\-()]/g, ""))
+      .refine((v) => v === "" || /^(\+|00)?\d{8,15}$/.test(v), { message: "Numéro invalide." }),
+    email: z.union([z.literal(""), z.string().trim().email("Adresse e-mail invalide.")]),
+    message: trimmed(5, 3000, "Écrivez votre message (5 caractères minimum)."),
+  })
+  .refine((v) => v.phone !== "" || v.email !== "", {
+    path: ["phone"],
+    message: "Indiquez un téléphone ou un e-mail pour que nous puissions vous répondre.",
+  });
+
 export const cartLineSchema = z.object({
   productId: z.string().uuid(),
   color: z.string().trim().min(1).max(60),
@@ -114,6 +130,7 @@ export const settingsSchema = z.object({
   delivery_fee: z.coerce.number().int("Montant entier attendu.").min(0).max(1_000_000),
   delivery_info: z.string().trim().max(1000),
   brand_story: z.string().trim().max(3000),
+  history_text: z.string().trim().max(8000),
   hero_image_url: z
     .string()
     .trim()

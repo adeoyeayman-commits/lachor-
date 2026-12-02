@@ -21,8 +21,8 @@ export function CartView({ deliveryFee }: { deliveryFee: number }) {
     return (
       <div className="border-t border-line py-24 text-center">
         <p className="text-lg">Votre panier est vide.</p>
-        <p className="mt-2 text-fog">Les pièces du drop vous attendent.</p>
-        <Link href="/collection" className="btn btn-primary mt-8">
+        <p className="mt-2 text-muted">Les pièces du drop vous attendent.</p>
+        <Link href="/produits" className="btn btn-primary mt-8">
           Découvrir la collection
         </Link>
       </div>
@@ -43,15 +43,15 @@ export function CartView({ deliveryFee }: { deliveryFee: number }) {
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="truncate font-semibold uppercase tracking-[0.05em]">
-                    <Link href={`/produit/${item.slug}`} className="hover:text-fog">
+                  <h2 className="title-sm truncate">
+                    <Link href={`/produit/${item.slug}`} className="hover:text-muted">
                       {item.name}
                     </Link>
                   </h2>
-                  <p className="mt-1 text-sm text-fog">
+                  <p className="mt-1 text-sm text-muted">
                     {item.color}, taille {item.size}
                   </p>
-                  <p className="mt-1 text-sm text-fog">{formatPrice(item.unitPrice)} l’unité</p>
+                  <p className="mt-1 text-sm text-muted">{formatPrice(item.unitPrice)} l’unité</p>
                 </div>
                 <p className="shrink-0 text-right font-semibold tabular-nums">
                   {formatPrice(item.unitPrice * item.quantity)}
@@ -72,7 +72,7 @@ export function CartView({ deliveryFee }: { deliveryFee: number }) {
                 <button
                   type="button"
                   onClick={() => remove(item.key)}
-                  className="min-h-11 px-2 text-sm text-fog underline underline-offset-4 hover:text-paper"
+                  className="min-h-11 px-2 text-sm text-muted underline underline-offset-4 hover:text-fg"
                 >
                   Supprimer
                 </button>
@@ -86,11 +86,11 @@ export function CartView({ deliveryFee }: { deliveryFee: number }) {
         <div className="border border-line p-6 lg:sticky lg:top-28">
           <dl className="space-y-3 text-sm">
             <div className="flex justify-between">
-              <dt className="text-fog">Sous-total</dt>
+              <dt className="text-muted">Sous-total</dt>
               <dd className="tabular-nums">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-fog">Livraison</dt>
+              <dt className="text-muted">Livraison</dt>
               <dd className="tabular-nums">{formatPrice(deliveryFee)}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-4 text-base font-semibold">
@@ -98,7 +98,7 @@ export function CartView({ deliveryFee }: { deliveryFee: number }) {
               <dd className="tabular-nums">{formatPrice(subtotal + deliveryFee)}</dd>
             </div>
           </dl>
-          <p className="mt-4 text-sm text-fog">Vous payez à la livraison. Rien à régler en ligne.</p>
+          <p className="mt-4 text-sm text-muted">Vous payez à la livraison. Rien à régler en ligne.</p>
           {blocking ? (
             <p className="mt-6 text-sm text-danger">Corrigez les articles signalés pour passer la commande.</p>
           ) : null}
@@ -112,7 +112,7 @@ export function CartView({ deliveryFee }: { deliveryFee: number }) {
                 Passer la commande
               </Link>
             )}
-            <Link href="/collection" className="btn btn-ghost w-full">
+            <Link href="/produits" className="btn btn-ghost w-full">
               Continuer mes achats
             </Link>
           </div>

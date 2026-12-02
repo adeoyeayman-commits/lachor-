@@ -37,7 +37,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
       {opts.textarea ? (
         <textarea
           className="field"
-          rows={4}
+          rows={key === "history_text" ? 10 : 4}
           value={String(values[key] ?? "")}
           onChange={(e) => set(key, e.target.value as never)}
           aria-invalid={errors[key] ? true : undefined}
@@ -52,7 +52,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           aria-invalid={errors[key] ? true : undefined}
         />
       )}
-      {opts.hint && !errors[key] && <span className="mt-1.5 block text-xs text-smoke">{opts.hint}</span>}
+      {opts.hint && !errors[key] && <span className="mt-1.5 block text-xs text-faint">{opts.hint}</span>}
       {errors[key] && <span className="mt-1.5 block text-sm text-danger">{errors[key]}</span>}
     </label>
   );
@@ -60,7 +60,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   return (
     <form onSubmit={onSubmit} noValidate className="max-w-3xl space-y-10 pb-28">
       {message && (
-        <p role="status" className={cn("border p-3 text-sm", message.ok ? "border-emerald-400/40 text-emerald-300" : "border-danger/40 text-danger")}>
+        <p role="status" className={cn("border p-3 text-sm", message.ok ? "border-emerald-400/40 text-emerald-700" : "border-danger/40 text-danger")}>
           {message.text}
         </p>
       )}
@@ -69,7 +69,8 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         <div className="grid gap-5 md:grid-cols-2">
           {text("brand_name", "Nom de la boutique")}
           {text("slogan", "Slogan")}
-          <div className="md:col-span-2">{text("brand_story", "Texte « état d’esprit » (accueil et À propos)", { textarea: true, hint: "La première phrase est mise en avant en grand." })}</div>
+          <div className="md:col-span-2">{text("history_text", "Notre histoire (page d’accueil)", { textarea: true, hint: "Le texte qui retrace l’histoire de la marque. Laissez une ligne vide entre deux paragraphes." })}</div>
+          <div className="md:col-span-2">{text("brand_story", "Texte « état d’esprit » (page À propos)", { textarea: true })}</div>
         </div>
       </Section>
 
@@ -81,14 +82,14 @@ export function SettingsForm({ settings }: { settings: Settings }) {
             <input type="checkbox" checked={values.orders_open} onChange={(e) => set("orders_open", e.target.checked)} className="mt-0.5 h-5 w-5 accent-forest" />
             <span>
               Commandes ouvertes
-              <span className="block text-fog">Décochez pour présenter la collection sans accepter de commandes (avant le drop, rupture…).</span>
+              <span className="block text-muted">Décochez pour présenter la collection sans accepter de commandes (avant le drop, rupture…).</span>
             </span>
           </label>
         </div>
       </Section>
 
       <Section title="Photo d’accueil">
-        <p className="mb-4 text-sm text-fog">Photo éditoriale plein écran. Format paysage conseillé (au moins 2400 px de large), sujet plutôt en haut ou à droite.</p>
+        <p className="mb-4 text-sm text-muted">Photo éditoriale plein écran. Format paysage conseillé (au moins 2400 px de large), sujet plutôt en haut ou à droite.</p>
         <ImageUploader
           images={values.hero_image_url ? [values.hero_image_url] : []}
           onChange={(imgs) => set("hero_image_url", imgs[imgs.length - 1] ?? "")}
@@ -114,10 +115,10 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           {text("instagram_url", "Lien Instagram", { placeholder: "https://instagram.com/…" })}
           {text("tiktok_url", "Lien TikTok", { placeholder: "https://www.tiktok.com/@…" })}
         </div>
-        <p className="mt-3 text-xs text-smoke">Les champs vides ne s’affichent pas sur le site.</p>
+        <p className="mt-3 text-xs text-faint">Les champs vides ne s’affichent pas sur le site.</p>
       </Section>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-ink/95 px-5 py-3 backdrop-blur md:left-60 md:px-10">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-5 py-3 backdrop-blur md:left-60 md:px-10">
         <div className="flex justify-end">
           <button type="submit" disabled={pending} className="btn btn-primary min-h-11">
             {pending ? "Enregistrement…" : "Enregistrer les paramètres"}

@@ -31,29 +31,29 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
   const settings = await getSettings();
 
   return (
-    <div className="mx-auto max-w-[1100px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-40">
+    <div className="mx-auto max-w-[1100px] px-5 pb-24 pt-14 md:px-10 md:pb-32 md:pt-20">
       <ClearCart />
-      <p className="text-sm text-fog">Merci {order.customer_name.split(" ")[0]}.</p>
-      <h1 className="mt-3 font-display text-[clamp(2.5rem,8vw,6rem)] uppercase leading-[0.9]">Commande confirmée.</h1>
+      <p className="text-sm text-muted">Merci {order.customer_name.split(" ")[0]}.</p>
+      <h1 className="title-xl mt-3">Commande confirmée</h1>
 
       <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
-        <div className="bg-ink p-6">
-          <p className="text-sm text-fog">Numéro de commande</p>
-          <p className="mt-2 text-xl font-semibold tracking-wide">{order.order_number}</p>
+        <div className="bg-bg p-6">
+          <p className="text-sm text-muted">Numéro de commande</p>
+          <p className="mt-2 text-lg font-medium tracking-[0.12em]">{order.order_number}</p>
         </div>
-        <div className="bg-ink p-6">
-          <p className="text-sm text-fog">À payer à la livraison</p>
-          <p className="mt-2 text-xl font-semibold">{formatPrice(order.total)}</p>
+        <div className="bg-bg p-6">
+          <p className="text-sm text-muted">À payer à la livraison</p>
+          <p className="mt-2 text-lg font-medium">{formatPrice(order.total)}</p>
         </div>
-        <div className="bg-ink p-6">
-          <p className="text-sm text-fog">Passée le</p>
-          <p className="mt-2 text-xl font-semibold">{formatDateTime(order.created_at)}</p>
+        <div className="bg-bg p-6">
+          <p className="text-sm text-muted">Passée le</p>
+          <p className="mt-2 text-lg font-medium">{formatDateTime(order.created_at)}</p>
         </div>
       </div>
 
-      <div className="mt-6 border border-forest-line bg-forest-deep p-5 md:p-6">
+      <div className="mt-6 border border-forest-line bg-forest-soft p-5 md:p-6">
         <p className="font-semibold">Paiement à la livraison</p>
-        <p className="mt-2 text-fog">
+        <p className="mt-2 text-muted">
           Vous ne payez rien maintenant. Nous vous appelons au {order.phone} pour confirmer la livraison, puis vous
           réglez {formatPrice(order.total)} au livreur à la réception.
         </p>
@@ -72,7 +72,7 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
                 </div>
                 <div className="min-w-0 flex-1 text-sm">
                   <p className="font-semibold uppercase">{i.product_name}</p>
-                  <p className="text-fog">
+                  <p className="text-muted">
                     {i.color}, taille {i.size}, quantité {i.quantity}
                   </p>
                 </div>
@@ -82,11 +82,11 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
           </ul>
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-fog">Total des produits</dt>
+              <dt className="text-muted">Total des produits</dt>
               <dd>{formatPrice(order.subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-fog">Frais de livraison</dt>
+              <dt className="text-muted">Frais de livraison</dt>
               <dd>{formatPrice(order.delivery_fee)}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base font-semibold">
@@ -100,8 +100,8 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
           <h2 id="h-addr" className="text-lg font-semibold">
             Livraison
           </h2>
-          <address className="mt-4 space-y-1 text-sm not-italic text-fog">
-            <p className="text-paper">{order.customer_name}</p>
+          <address className="mt-4 space-y-1 text-sm not-italic text-muted">
+            <p className="text-fg">{order.customer_name}</p>
             <p>{order.phone}</p>
             <p>
               {order.district}, {order.city}
@@ -123,14 +123,14 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ t
       </div>
 
       <div className="mt-16 flex flex-col gap-3 sm:flex-row">
-        <Link href="/collection" className="btn btn-primary">
+        <Link href="/produits" className="btn btn-primary">
           Continuer mes achats
         </Link>
         <Link href="/" className="btn btn-ghost">
           Retour à l’accueil
         </Link>
       </div>
-      <p className="mt-6 text-xs text-smoke">Conservez cette page ou notez votre numéro de commande.</p>
+      <p className="mt-6 text-xs text-faint">Conservez cette page ou notez votre numéro de commande.</p>
     </div>
   );
 }

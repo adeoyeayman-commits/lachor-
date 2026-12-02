@@ -18,7 +18,7 @@ type Stats = {
 
 export default async function DashboardPage() {
   const { supabase } = await requireAdmin();
-  const [{ data: stats }, { data: recent }, { data: lowStock }] = await Promise.all([
+  const [{ data: stats }, { data: recent }, { data: lowStock }, { count: newMessages }] = await Promise.all([
     supabase.rpc("admin_stats"),
     supabase
       .from("orders")
@@ -31,6 +31,7 @@ export default async function DashboardPage() {
       .lte("stock", 3)
       .order("stock", { ascending: true })
       .limit(10),
+    supabase.from("contact_messages").select("id", { count: "exact", head: true }).eq("handled", false),
   ]);
 
   const s = (stats ?? {}) as Partial<Stats>;
@@ -48,10 +49,16 @@ export default async function DashboardPage() {
     <>
       <AdminHeading title="Tableau de bord" />
 
-      <section aria-label="Chiffre d’affaires" className="border border-forest-line bg-forest-deep p-6">
-        <p className="text-sm text-paper/70">Chiffre d’affaires des commandes livrées</p>
+      {(newMessages ?? 0) > 0 && (
+        <Link href="/admin/messages" className="mb-4 block border border-fg/30 p-4 text-sm hover:bg-surface">
+          {newMessages} message{(newMessages ?? 0) > 1 ? "s" : ""} de contact à traiter
+        </Link>
+      )}
+
+      <section aria-label="Chiffre d’affaires" className="border border-forest-line bg-forest-soft p-6">
+        <p className="text-sm text-fg/70">Chiffre d’affaires des commandes livrées</p>
         <p className="mt-2 text-4xl font-semibold tabular-nums">{formatPrice(s.revenue ?? 0)}</p>
-        <p className="mt-2 text-sm text-paper/60">
+        <p className="mt-2 text-sm text-fg/60">
           Dont produits : {formatPrice(s.revenue_products ?? 0)}, frais de livraison :{" "}
           {formatPrice((s.revenue ?? 0) - (s.revenue_products ?? 0))}
         </p>
@@ -59,8 +66,8 @@ export default async function DashboardPage() {
 
       <section aria-label="Commandes par statut" className="mt-4 grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-5">
         {cards.map((c) => (
-          <Link key={c.label} href={c.href} className="bg-ink p-5 transition-colors hover:bg-surface">
-            <p className="text-sm text-fog">{c.label}</p>
+          <Link key={c.label} href={c.href} className="bg-bg p-5 transition-colors hover:bg-surface">
+            <p className="text-sm text-muted">{c.label}</p>
             <p className="mt-2 text-3xl font-semibold tabular-nums">{c.value}</p>
           </Link>
         ))}
@@ -72,24 +79,24 @@ export default async function DashboardPage() {
             <h2 id="h-recent" className="text-lg font-semibold">
               Dernières commandes
             </h2>
-            <Link href="/admin/commandes" className="text-sm text-fog underline underline-offset-4 hover:text-paper">
+            <Link href="/admin/commandes" className="text-sm text-muted underline underline-offset-4 hover:text-fg">
               Toutes les commandes
             </Link>
           </div>
           {(recent ?? []).length === 0 ? (
-            <p className="mt-4 border border-line p-6 text-sm text-fog">Aucune commande pour le moment.</p>
+            <p className="mt-4 border border-line p-6 text-sm text-muted">Aucune commande pour le moment.</p>
           ) : (
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {(recent as Order[]).map((o) => (
                 <li key={o.id}>
                   <Link href={`/admin/commandes/${o.id}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 hover:bg-surface md:px-2">
                     <span className="font-medium tabular-nums">{o.order_number}</span>
-                    <span className="flex-1 truncate text-sm text-fog">
+                    <span className="flex-1 truncate text-sm text-muted">
                       {o.customer_name}, {o.city}
                     </span>
                     <span className="text-sm tabular-nums">{formatPrice(o.total)}</span>
                     <StatusBadge status={o.status} />
-                    <span className="w-full text-xs text-smoke md:w-auto">{formatDateTime(o.created_at)}</span>
+                    <span className="w-full text-xs text-faint md:w-auto">{formatDateTime(o.created_at)}</span>
                   </Link>
                 </li>
               ))}
@@ -102,15 +109,15 @@ export default async function DashboardPage() {
             Stocks faibles (3 ou moins)
           </h2>
           {low.length === 0 ? (
-            <p className="mt-4 border border-line p-6 text-sm text-fog">Aucun stock faible.</p>
+            <p className="mt-4 border border-line p-6 text-sm text-muted">Aucun stock faible.</p>
           ) : (
             <ul className="mt-4 divide-y divide-line border-y border-line text-sm">
               {low.map((v, i) => (
                 <li key={i} className="flex items-center justify-between gap-3 py-3">
-                  <Link href={`/admin/produits/${v.products?.id}`} className="truncate hover:text-fog">
-                    {v.products?.name} <span className="text-fog">({v.color}, {v.size})</span>
+                  <Link href={`/admin/produits/${v.products?.id}`} className="truncate hover:text-muted">
+                    {v.products?.name} <span className="text-muted">({v.color}, {v.size})</span>
                   </Link>
-                  <span className={v.stock === 0 ? "text-danger" : "text-amber-200"}>{v.stock}</span>
+                  <span className={v.stock === 0 ? "text-danger" : "text-amber-800"}>{v.stock}</span>
                 </li>
               ))}
             </ul>

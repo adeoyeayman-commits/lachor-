@@ -30,7 +30,7 @@ export function CollectionView({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
+      <div className="flex flex-wrap items-center justify-center gap-4 border-y border-line py-4 sm:justify-between">
         <div role="group" aria-label="Filtrer par couleur" className="-mx-1 flex flex-wrap gap-1">
           <FilterChip active={!active} onClick={() => select(null)}>
             Toutes
@@ -39,27 +39,32 @@ export function CollectionView({ products }: { products: Product[] }) {
             <FilterChip key={c.name} active={active === c.name} onClick={() => select(c.name)}>
               <span
                 aria-hidden="true"
-                className="h-3 w-3 rounded-full border border-white/30"
+                className="h-3 w-3 rounded-full border border-black/30"
                 style={{ backgroundColor: c.hex }}
               />
               {c.name}
             </FilterChip>
           ))}
         </div>
-        <p className="text-sm text-fog" aria-live="polite">
+        <p className="text-sm text-muted" aria-live="polite">
           {visible.length} modèle{visible.length > 1 ? "s" : ""}
         </p>
       </div>
 
       {visible.length === 0 ? (
         <div className="py-24 text-center">
-          <p className="text-fog">Aucun modèle dans cette couleur pour le moment.</p>
+          <p className="text-muted">Aucun modèle dans cette couleur pour le moment.</p>
           <button type="button" onClick={() => select(null)} className="btn btn-ghost mt-6">
             Voir tous les modèles
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-12 md:mt-12 md:gap-x-6 lg:grid-cols-3">
+        <div
+          className={cn(
+            "mt-10 grid grid-cols-2 gap-x-3 gap-y-14 md:mt-14 md:gap-x-6",
+            gridEntries(visible, active).length <= 2 ? "mx-auto max-w-3xl" : "lg:grid-cols-3",
+          )}
+        >
           {gridEntries(visible, active).map(({ product, color }, i) => (
             <ProductCard key={`${product.id}-${color ?? "all"}`} product={product} initialColor={color} priority={i < 2} />
           ))}
@@ -84,8 +89,8 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "flex min-h-10 items-center gap-2 border px-4 text-[0.78rem] font-semibold uppercase tracking-[0.1em] transition-colors",
-        active ? "border-paper bg-paper text-ink" : "border-line text-fog hover:border-paper/60 hover:text-paper",
+        "label flex min-h-10 items-center gap-2 border px-4 transition-colors",
+        active ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-fg hover:text-fg",
       )}
     >
       {children}

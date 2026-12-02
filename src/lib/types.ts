@@ -34,6 +34,8 @@ export type Settings = {
   delivery_fee: number;
   delivery_info: string;
   brand_story: string;
+  /** Texte « Notre histoire » de la page d'accueil */
+  history_text: string;
   hero_image_url: string;
   contact_phone: string;
   contact_whatsapp: string;

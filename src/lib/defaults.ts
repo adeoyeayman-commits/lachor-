@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS: Settings = {
     "Livraison sous 24 à 72 h après confirmation par téléphone. Vous payez à la réception de votre commande.",
   brand_story:
     "LACHOR n’est pas simplement une marque de vêtements. C’est un état d’esprit. La discipline avant les excuses. La constance avant les résultats. Chaque pièce représente une mentalité.",
+  history_text: "",
   hero_image_url: "",
   contact_phone: "",
   contact_whatsapp: "",

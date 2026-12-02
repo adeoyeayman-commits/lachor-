@@ -53,7 +53,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-[1600px] px-5 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
+    <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-10 md:px-10 md:pb-32 md:pt-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <ProductView
         product={product}

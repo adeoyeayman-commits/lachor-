@@ -33,7 +33,7 @@ export default async function ProductsPage() {
 
       {products.length === 0 ? (
         <div className="border border-line p-10 text-center">
-          <p className="text-fog">Aucun produit. Ajoutez votre premier T-shirt.</p>
+          <p className="text-muted">Aucun produit. Ajoutez votre premier T-shirt.</p>
           <Link href="/admin/produits/nouveau" className="btn btn-primary mt-6">
             Ajouter un produit
           </Link>
@@ -51,13 +51,13 @@ export default async function ProductsPage() {
                   <Link href={`/admin/produits/${p.id}`} className="font-medium hover:underline">
                     {p.name}
                   </Link>
-                  <p className="mt-0.5 text-sm text-fog">
+                  <p className="mt-0.5 text-sm text-muted">
                     {formatPrice(p.price)}, {p.colors.length} couleur{p.colors.length > 1 ? "s" : ""}, {p.sizes.join(" ")}
                   </p>
                 </div>
                 <div className="text-sm">
-                  <span className={stock === 0 ? "text-danger" : "text-fog"}>Stock : {stock}</span>
-                  {!p.is_active && <span className="ml-3 border border-line px-2 py-0.5 text-xs text-smoke">Masqué</span>}
+                  <span className={stock === 0 ? "text-danger" : "text-muted"}>Stock : {stock}</span>
+                  {!p.is_active && <span className="ml-3 border border-line px-2 py-0.5 text-xs text-faint">Masqué</span>}
                 </div>
                 <div className="flex gap-2">
                   <Link href={`/admin/produits/${p.id}`} className="btn btn-ghost min-h-10 px-4 text-[0.7rem]">

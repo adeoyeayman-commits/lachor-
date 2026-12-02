@@ -208,9 +208,9 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
           {/* Lumière et sol */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-[radial-gradient(60%_70%_at_62%_100%,rgba(29,90,65,0.45),transparent_70%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(50%_45%_at_62%_100%,rgba(0,0,0,0.07),transparent_72%)]"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[3%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[3%] h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
 
           {looks.map((l, j) => (
             <button
@@ -236,7 +236,7 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
                 fill
                 sizes="(min-width: 1024px) 34vw, 70vw"
                 loading={j <= 2 ? "eager" : "lazy"}
-                className="pointer-events-none object-contain object-bottom drop-shadow-[0_30px_30px_rgba(0,0,0,0.6)]"
+                className="pointer-events-none object-contain object-bottom drop-shadow-[0_22px_22px_rgba(0,0,0,0.16)]"
                 draggable={false}
               />
             </button>
@@ -244,15 +244,15 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
         </div>
 
         <div className="mt-5 flex items-center justify-between gap-4">
-          <p className="text-sm tabular-nums text-fog" aria-live="polite">
-            Look <span className="text-paper">{pad(index + 1)}</span> / {pad(n)}
-            <span className="ml-3 hidden text-smoke sm:inline">Glissez ou utilisez les flèches</span>
+          <p className="text-sm tabular-nums text-muted" aria-live="polite">
+            <span className="label">Look</span> <span className="text-fg">{pad(index + 1)}</span> / {pad(n)}
+            <span className="ml-3 hidden text-faint sm:inline">Glissez ou utilisez les flèches</span>
           </p>
           <div className="flex gap-2">
-            <button type="button" onClick={() => go(-1)} aria-label="Look précédent" className="flex h-12 w-12 items-center justify-center border border-line hover:border-paper">
+            <button type="button" onClick={() => go(-1)} aria-label="Look précédent" className="flex h-12 w-12 items-center justify-center border border-line hover:border-fg">
               <Arrow className="h-5 w-5 rotate-180" />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Look suivant" className="flex h-12 w-12 items-center justify-center border border-line hover:border-paper">
+            <button type="button" onClick={() => go(1)} aria-label="Look suivant" className="flex h-12 w-12 items-center justify-center border border-line hover:border-fg">
               <Arrow className="h-5 w-5" />
             </button>
           </div>
@@ -301,24 +301,24 @@ function LookPanel({ look }: { look: RunwayLook }) {
 
   return (
     <div className="border border-line p-5">
-      <p className="text-sm text-fog">Porté ici, vue {look.view === "Dos" ? "de dos" : "de face"}</p>
+      <p className="label text-muted">Le look, vue {look.view === "Dos" ? "de dos" : "de face"}</p>
       <div className="mt-4 flex gap-4">
         <Link href={`/produit/${p.slug}`} className="relative aspect-square w-24 shrink-0 overflow-hidden bg-surface">
           <ProductImage src={thumb} alt={p.name} sizes="96px" />
         </Link>
         <div className="min-w-0">
-          <h3 className="font-display text-xl uppercase leading-none">
-            <Link href={`/produit/${p.slug}`} className="hover:text-fog">
+          <h3 className="title-sm">
+            <Link href={`/produit/${p.slug}`} className="hover:text-muted">
               {p.name}
             </Link>
           </h3>
-          <p className="mt-2 text-sm text-fog">{formatPrice(p.price)}</p>
-          <p className="mt-1 text-sm text-fog">{color}</p>
+          <p className="mt-2 text-sm text-muted">{formatPrice(p.price)}</p>
+          <p className="mt-1 text-sm text-muted">{color}</p>
         </div>
       </div>
 
       <fieldset className="mt-5">
-        <legend className="text-sm font-semibold">Taille</legend>
+        <legend className="label">Taille</legend>
         <div className="mt-2 grid grid-cols-5 gap-1.5">
           {p.sizes.map((s) => {
             const out = stockFor(p, color, s) <= 0;
@@ -333,12 +333,12 @@ function LookPanel({ look }: { look: RunwayLook }) {
                   setError(null);
                 }}
                 className={cn(
-                  "min-h-11 border text-sm font-semibold transition-colors",
+                  "min-h-11 border text-xs font-medium tracking-[0.1em] transition-colors",
                   out
-                    ? "cursor-not-allowed border-line text-smoke line-through"
+                    ? "cursor-not-allowed border-line text-faint line-through"
                     : size === s
-                      ? "border-paper bg-paper text-ink"
-                      : "border-line hover:border-paper/60",
+                      ? "border-fg bg-fg text-bg"
+                      : "border-line hover:border-fg/60",
                 )}
               >
                 {s}
@@ -356,7 +356,7 @@ function LookPanel({ look }: { look: RunwayLook }) {
       <button type="button" onClick={onAdd} className="btn btn-primary mt-5 w-full">
         Ajouter au panier
       </button>
-      <Link href={`/produit/${p.slug}`} className="mt-3 block text-center text-sm text-fog underline underline-offset-4 hover:text-paper">
+      <Link href={`/produit/${p.slug}`} className="mt-3 block text-center text-sm text-muted underline underline-offset-4 hover:text-fg">
         Voir le produit
       </Link>
     </div>

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "@/actions/admin";
-import { Logo } from "@/components/brand/Logo";
+import { Lockup } from "@/components/brand/Lockup";
 import { cn } from "@/lib/format";
 
 const LINKS = [
   { href: "/admin", label: "Tableau de bord" },
   { href: "/admin/commandes", label: "Commandes" },
   { href: "/admin/produits", label: "Produits" },
+  { href: "/admin/messages", label: "Messages" },
   { href: "/admin/parametres", label: "Paramètres" },
 ];
 
@@ -21,9 +22,9 @@ export function AdminNav({ email }: { email: string }) {
     <aside className="border-b border-line md:sticky md:top-0 md:flex md:h-dvh md:w-60 md:shrink-0 md:flex-col md:border-b-0 md:border-r">
       <div className="flex items-center justify-between px-5 py-4 md:block md:py-8">
         <Link href="/admin" aria-label="Tableau de bord">
-          <Logo className="w-24" />
+          <Lockup size="sm" />
         </Link>
-        <Link href="/" className="text-xs text-fog underline underline-offset-4 md:mt-3 md:inline-block">
+        <Link href="/" className="text-xs text-muted underline underline-offset-4 md:mt-3 md:inline-block">
           Voir la boutique
         </Link>
       </div>
@@ -36,7 +37,7 @@ export function AdminNav({ email }: { email: string }) {
                 aria-current={active(l.href) ? "page" : undefined}
                 className={cn(
                   "block whitespace-nowrap px-3 py-2.5 text-sm transition-colors",
-                  active(l.href) ? "bg-forest text-paper" : "text-fog hover:bg-surface hover:text-paper",
+                  active(l.href) ? "bg-fg text-bg" : "text-muted hover:bg-surface hover:text-fg",
                 )}
               >
                 {l.label}
@@ -46,9 +47,9 @@ export function AdminNav({ email }: { email: string }) {
         </ul>
       </nav>
       <div className="hidden border-t border-line px-5 py-5 md:block">
-        <p className="truncate text-xs text-smoke">{email}</p>
+        <p className="truncate text-xs text-faint">{email}</p>
         <form action={signOut}>
-          <button type="submit" className="mt-2 text-sm text-fog underline underline-offset-4 hover:text-paper">
+          <button type="submit" className="mt-2 text-sm text-muted underline underline-offset-4 hover:text-fg">
             Se déconnecter
           </button>
         </form>

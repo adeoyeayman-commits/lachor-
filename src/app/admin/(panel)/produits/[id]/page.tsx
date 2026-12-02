@@ -27,19 +27,19 @@ export default async function EditProductPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Link href="/admin/produits" className="text-sm text-fog underline underline-offset-4 hover:text-paper">
+      <Link href="/admin/produits" className="text-sm text-muted underline underline-offset-4 hover:text-fg">
         Tous les produits
       </Link>
       <div className="mt-4">
         <AdminHeading title={product.name}>
           {product.is_active && (
-            <Link href={`/produit/${product.slug}`} target="_blank" className="text-sm text-fog underline underline-offset-4 hover:text-paper">
+            <Link href={`/produit/${product.slug}`} target="_blank" className="text-sm text-muted underline underline-offset-4 hover:text-fg">
               Voir sur la boutique
             </Link>
           )}
         </AdminHeading>
       </div>
-      {cree && <p role="status" className="mb-6 border border-emerald-400/40 p-3 text-sm text-emerald-300">Produit créé.</p>}
+      {cree && <p role="status" className="mb-6 border border-emerald-400/40 p-3 text-sm text-emerald-700">Produit créé.</p>}
       <ProductForm key={product.id} product={product} />
     </>
   );

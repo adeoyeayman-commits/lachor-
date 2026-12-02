@@ -10,13 +10,17 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
     <CartProvider>
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
       >
         Aller au contenu
       </a>
-      <Header />
-      <main id="contenu">{children}</main>
-      <Footer settings={settings} />
+      <div className="flex min-h-dvh flex-col">
+        <Header />
+        <main id="contenu" className="flex-1">
+          {children}
+        </main>
+        <Footer settings={settings} />
+      </div>
       <AddedToast />
     </CartProvider>
   );

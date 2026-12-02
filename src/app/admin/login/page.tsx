@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Logo } from "@/components/brand/Logo";
+import { Lockup } from "@/components/brand/Lockup";
 import { LoginForm } from "@/components/admin/LoginForm";
 import { isSupabaseConfigured } from "@/lib/env";
 
@@ -10,11 +10,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <main className="flex min-h-dvh items-center justify-center px-5 py-16">
       <div className="w-full max-w-sm">
-        <Logo className="w-32" />
+        <Lockup size="md" />
         <h1 className="mt-10 text-2xl font-semibold">Administration</h1>
-        <p className="mt-2 text-sm text-fog">Connectez-vous avec votre compte administrateur.</p>
+        <p className="mt-2 text-sm text-muted">Connectez-vous avec votre compte administrateur.</p>
         {!isSupabaseConfigured && (
-          <p className="mt-6 border border-line p-3 text-sm text-fog">
+          <p className="mt-6 border border-line p-3 text-sm text-muted">
             Supabase n’est pas encore configuré. Renseignez les variables d’environnement (voir README), puis redémarrez le site.
           </p>
         )}

@@ -30,12 +30,12 @@ export function Countdown({ target, className }: { target: string; className?: s
   if (now === null || Number.isNaN(t)) return <span className={className} aria-hidden="true">&nbsp;</span>;
 
   const d = diff(t, now);
-  if (d.done) return <span className={className}>Disponible maintenant</span>;
+  if (d.done) return <span className={className}>· Disponible maintenant</span>;
 
   return (
     <span className={className} role="timer" aria-live="off" aria-label={`Lancement dans ${d.days} jours et ${d.hours} heures`}>
       <span className="tabular-nums">
-        {d.days > 0 && `${d.days} j `}
+        · {d.days > 0 && `${d.days} j `}
         {pad(d.hours)} h {pad(d.minutes)} min {pad(d.seconds)} s
       </span>
     </span>

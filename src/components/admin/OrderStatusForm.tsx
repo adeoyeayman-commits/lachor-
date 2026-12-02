@@ -11,7 +11,7 @@ export function OrderStatusForm({ orderId, current }: { orderId: string; current
 
   if (current === "cancelled") {
     return (
-      <p className="border border-line p-4 text-sm text-fog">
+      <p className="border border-line p-4 text-sm text-muted">
         Commande annulée. Les articles ont été remis en stock ; le statut ne peut plus être modifié.
       </p>
     );
@@ -51,7 +51,7 @@ export function OrderStatusForm({ orderId, current }: { orderId: string; current
         <textarea id="note" name="note" rows={2} maxLength={500} className="field" placeholder="Ex : client rappelé, livraison prévue demain" />
       </div>
       {state.message && (
-        <p role="status" className={state.ok ? "text-sm text-emerald-300" : "text-sm text-danger"}>
+        <p role="status" className={state.ok ? "text-sm text-emerald-700" : "text-sm text-danger"}>
           {state.message}
         </p>
       )}

@@ -170,15 +170,35 @@ export async function saveSettings(input: unknown): Promise<ActionResult> {
   const launch = new Date(`${parsed.data.launch_date}:00+01:00`);
   if (Number.isNaN(launch.getTime())) return { ok: false, fields: { launch_date: "Date invalide." } };
 
-  const { error } = await admin.supabase
-    .from("settings")
-    .update({ ...parsed.data, launch_date: launch.toISOString() })
-    .eq("id", 1);
+  const values: Record<string, unknown> = { ...parsed.data, launch_date: launch.toISOString() };
+  let { error } = await admin.supabase.from("settings").update(values).eq("id", 1);
+  let note = "";
+  // Base pas encore mise à jour : on enregistre le reste sans le texte « Notre histoire »
+  if (error && error.message.includes("history_text")) {
+    delete values.history_text;
+    ({ error } = await admin.supabase.from("settings").update(values).eq("id", 1));
+    note = " (le texte « Notre histoire » sera enregistrable après la mise à jour de la base)";
+  }
 
   if (error) {
     console.error("[saveSettings]", error.message);
     return { ok: false, message: "Enregistrement impossible." };
   }
   refreshShop();
-  return { ok: true, message: "Paramètres enregistrés." };
+  return { ok: true, message: `Paramètres enregistrés${note}.` };
+}
+
+/* ------------------------------------------------------------------ */
+/* Messages de contact                                                 */
+/* ------------------------------------------------------------------ */
+
+export async function setMessageHandled(id: string, handled: boolean): Promise<ActionResult> {
+  const admin = await getAdminOrNull();
+  if (!admin) return FORBIDDEN;
+  if (!z.string().uuid().safeParse(id).success) return { ok: false, message: "Message inconnu." };
+  const { error } = await admin.supabase.from("contact_messages").update({ handled }).eq("id", id);
+  if (error) return { ok: false, message: "Mise à jour impossible." };
+  revalidatePath("/admin/messages");
+  revalidatePath("/admin");
+  return { ok: true };
 }

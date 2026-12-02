@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BrandStory } from "@/components/shop/BrandStory";
+import { Emblem } from "@/components/brand/Emblem";
 import { PageHeading } from "@/components/shop/PageHeading";
 import { getSettings } from "@/lib/data";
 import { formatDropDate } from "@/lib/format";
@@ -22,38 +22,52 @@ const VALUES = [
 
 export default async function AboutPage() {
   const settings = await getSettings();
+  const paragraphs = settings.brand_story.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
   return (
-    <>
-      <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <PageHeading title="À propos" intro={`${settings.brand_name}. Streetwear premium, pensé au Bénin pour l’Afrique.`} />
-      </div>
+    <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10 md:pb-32">
+      <PageHeading title="À propos" />
 
-      <BrandStory text={settings.brand_story} withLink={false} />
+      <section aria-label="L’état d’esprit" className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
+        <div className="max-w-xl">
+          <h2 className="title-lg">L’état d’esprit</h2>
+          <div className="mt-8 space-y-5 leading-[1.9] text-muted">
+            {paragraphs.map((p, i) => (
+              <p key={i} className="whitespace-pre-line">
+                {p}
+              </p>
+            ))}
+          </div>
+          <p className="label mt-10 text-fg">{settings.slogan}</p>
+        </div>
 
-      <section aria-labelledby="h-values" className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-32">
-        <h2 id="h-values" className="font-display text-[clamp(2.25rem,6vw,4.5rem)] uppercase leading-[0.92]">
-          Ce que chaque pièce représente.
+        <div className="grain relative flex aspect-square items-center justify-center bg-night">
+          <Emblem title={`Emblème ${settings.brand_name}`} className="relative h-[42%] w-auto text-white" />
+        </div>
+      </section>
+
+      <section aria-labelledby="h-values" className="mt-24 border-t border-line pt-20 md:mt-32 md:pt-28">
+        <h2 id="h-values" className="title-lg text-center">
+          Ce que chaque pièce représente
         </h2>
-        <dl className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-14 grid gap-12 text-center sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v) => (
-            <div key={v.title} className="bg-ink p-6 md:p-8">
-              <dt className="font-display text-2xl uppercase">{v.title}</dt>
-              <dd className="mt-3 text-fog">{v.text}</dd>
+            <div key={v.title}>
+              <dt className="title-sm">{v.title}</dt>
+              <dd className="mx-auto mt-3 max-w-[26ch] text-sm leading-relaxed text-muted">{v.text}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="border-t border-line">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-8 px-5 py-20 md:flex-row md:items-center md:justify-between md:px-10">
-          <p className="font-display text-[clamp(1.75rem,4vw,3rem)] uppercase leading-none">
-            {settings.drop_label} — {formatDropDate(settings.launch_date)}
-          </p>
-          <Link href="/collection" className="btn btn-primary">
-            Découvrir la collection
-          </Link>
-        </div>
+      <section className="mt-24 flex flex-col items-center gap-6 border-t border-line pt-20 text-center md:mt-32">
+        <p className="title-sm">
+          {settings.drop_label} — {formatDropDate(settings.launch_date)}
+        </p>
+        <Link href="/produits" className="btn btn-primary">
+          Découvrir la collection
+        </Link>
       </section>
-    </>
+    </div>
   );
 }

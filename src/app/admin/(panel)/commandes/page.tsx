@@ -69,7 +69,7 @@ export default async function OrdersPage({ searchParams }: Props) {
             aria-current={status === s ? "page" : undefined}
             className={cn(
               "whitespace-nowrap border px-3 py-2 text-sm",
-              status === s ? "border-paper bg-paper text-ink" : "border-line text-fog hover:text-paper",
+              status === s ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg",
             )}
           >
             {s ? STATUS_LABELS[s] : "Toutes"}
@@ -80,13 +80,13 @@ export default async function OrdersPage({ searchParams }: Props) {
       {error && <p className="text-danger">Impossible de charger les commandes.</p>}
 
       {orders.length === 0 ? (
-        <p className="border border-line p-8 text-center text-fog">
+        <p className="border border-line p-8 text-center text-muted">
           {q || status ? "Aucune commande ne correspond à ce filtre." : "Aucune commande pour le moment."}
         </p>
       ) : (
         <div className="overflow-x-auto border border-line">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="border-b border-line text-fog">
+            <thead className="border-b border-line text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">Commande</th>
                 <th className="px-4 py-3 font-medium">Client</th>
@@ -106,16 +106,16 @@ export default async function OrdersPage({ searchParams }: Props) {
                   </td>
                   <td className="px-4 py-3">
                     {o.customer_name}
-                    <span className="block text-xs text-fog">{o.phone}</span>
+                    <span className="block text-xs text-muted">{o.phone}</span>
                   </td>
-                  <td className="px-4 py-3 text-fog">
+                  <td className="px-4 py-3 text-muted">
                     {o.district}, {o.city}
                   </td>
                   <td className="px-4 py-3 tabular-nums">{formatPrice(o.total)}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={o.status} />
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-fog">{formatDateTime(o.created_at)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDateTime(o.created_at)}</td>
                 </tr>
               ))}
             </tbody>
@@ -132,7 +132,7 @@ export default async function OrdersPage({ searchParams }: Props) {
           ) : (
             <span />
           )}
-          <span className="text-fog">
+          <span className="text-muted">
             Page {page} sur {pages}
           </span>
           {page < pages ? (

@@ -28,7 +28,7 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
     return (
       <div className="border-t border-line py-24 text-center">
         <p className="text-lg">Votre panier est vide.</p>
-        <Link href="/collection" className="btn btn-primary mt-8">
+        <Link href="/produits" className="btn btn-primary mt-8">
           Découvrir la collection
         </Link>
       </div>
@@ -85,7 +85,7 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
 
       <div className="space-y-10 lg:col-span-7">
         <section aria-labelledby="h-contact">
-          <h2 id="h-contact" className="text-lg font-semibold">
+          <h2 id="h-contact" className="title-sm">
             Vos coordonnées
           </h2>
           <div className="mt-5 grid gap-5">
@@ -105,7 +105,7 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
         </section>
 
         <section aria-labelledby="h-delivery">
-          <h2 id="h-delivery" className="text-lg font-semibold">
+          <h2 id="h-delivery" className="title-sm">
             Livraison
           </h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
@@ -136,11 +136,11 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
           </div>
         </section>
 
-        <section aria-labelledby="h-payment" className="border border-forest-line bg-forest-deep p-5">
-          <h2 id="h-payment" className="font-semibold">
+        <section aria-labelledby="h-payment" className="border border-forest-line bg-forest-soft p-5">
+          <h2 id="h-payment" className="title-sm">
             Paiement à la livraison
           </h2>
-          <p className="mt-2 text-sm text-fog">
+          <p className="mt-2 text-sm text-muted">
             Aucun paiement en ligne. Vous réglez le montant total au livreur, à la réception de votre commande.
           </p>
         </section>
@@ -148,7 +148,7 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
 
       <aside className="lg:col-span-5" aria-label="Récapitulatif de la commande">
         <div className="border border-line p-5 md:p-6 lg:sticky lg:top-28">
-          <h2 className="text-lg font-semibold">Récapitulatif</h2>
+          <h2 className="title-sm">Récapitulatif</h2>
           <ul className="mt-5 divide-y divide-line">
             {items.map((i) => (
               <li key={i.key} className="flex gap-4 py-4">
@@ -156,8 +156,8 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
                   <ProductImage src={i.image} alt="" sizes="64px" />
                 </div>
                 <div className="min-w-0 flex-1 text-sm">
-                  <p className="truncate font-semibold uppercase">{i.name}</p>
-                  <p className="text-fog">
+                  <p className="title-sm truncate">{i.name}</p>
+                  <p className="text-muted">
                     {i.color}, taille {i.size}, quantité {i.quantity}
                   </p>
                   {issues[i.key] && <p className="mt-1 text-danger">{issues[i.key]}</p>}
@@ -168,11 +168,11 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
           </ul>
           <dl className="mt-2 space-y-2 border-t border-line pt-4 text-sm">
             <div className="flex justify-between">
-              <dt className="text-fog">Total des produits</dt>
+              <dt className="text-muted">Total des produits</dt>
               <dd className="tabular-nums">{formatPrice(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-fog">Frais de livraison</dt>
+              <dt className="text-muted">Frais de livraison</dt>
               <dd className="tabular-nums">{formatPrice(deliveryFee)}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base font-semibold">
@@ -204,7 +204,7 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
             </p>
           )}
           {!ordersOpen && (
-            <p role="status" className="mt-5 border border-line p-3 text-sm text-fog">
+            <p role="status" className="mt-5 border border-line p-3 text-sm text-muted">
               {closedMessage}
             </p>
           )}
@@ -216,7 +216,7 @@ export function CheckoutForm({ deliveryFee, ordersOpen, closedMessage }: Props) 
           >
             {pending ? "Enregistrement…" : "Confirmer ma commande"}
           </button>
-          <Link href="/panier" className="mt-4 block text-center text-sm text-fog underline underline-offset-4 hover:text-paper">
+          <Link href="/panier" className="mt-4 block text-center text-sm text-muted underline underline-offset-4 hover:text-fg">
             Modifier mon panier
           </Link>
         </div>
@@ -254,7 +254,7 @@ function Field({ label, name, error, hint, textarea, type = "text", required = t
   };
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-medium">
+      <label htmlFor={id} className="label mb-2 block">
         {label}
       </label>
       {textarea ? (
@@ -263,7 +263,7 @@ function Field({ label, name, error, hint, textarea, type = "text", required = t
         <input {...common} type={type} inputMode={rest.inputMode} className="field" />
       )}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-2 text-xs text-smoke">
+        <p id={`${id}-hint`} className="mt-2 text-xs text-faint">
           {hint}
         </p>
       )}

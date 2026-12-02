@@ -110,7 +110,7 @@ export function ProductForm({ product }: { product?: Product }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-10 pb-28">
       {message && (
-        <p role="status" className={cn("border p-3 text-sm", message.ok ? "border-emerald-400/40 text-emerald-300" : "border-danger/40 text-danger")}>
+        <p role="status" className={cn("border p-3 text-sm", message.ok ? "border-emerald-400/40 text-emerald-700" : "border-danger/40 text-danger")}>
           {message.text}
           {!message.ok && errorList.length > 0 && (
             <span className="mt-1 block text-xs">{errorList.map(([, m]) => m).slice(0, 4).join(" ")}</span>
@@ -233,7 +233,7 @@ export function ProductForm({ product }: { product?: Product }) {
               onClick={() => toggleSize(s)}
               className={cn(
                 "min-h-11 min-w-12 border px-3 text-sm font-semibold",
-                sizes.includes(s) ? "border-paper bg-paper text-ink" : "border-line text-fog hover:text-paper",
+                sizes.includes(s) ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg",
               )}
             >
               {s}
@@ -264,7 +264,7 @@ export function ProductForm({ product }: { product?: Product }) {
 
       <Section title="Stocks" hint="Nombre de pièces disponibles pour chaque couleur et taille. Le stock baisse automatiquement à chaque commande et remonte si une commande est annulée.">
         {colors.length === 0 || sizes.length === 0 ? (
-          <p className="text-sm text-fog">Ajoutez au moins une couleur et une taille.</p>
+          <p className="text-sm text-muted">Ajoutez au moins une couleur et une taille.</p>
         ) : (
           <>
             <div className="mb-4 flex max-w-sm items-end gap-2">
@@ -278,7 +278,7 @@ export function ProductForm({ product }: { product?: Product }) {
             <div className="overflow-x-auto border border-line">
               <table className="text-sm">
                 <thead>
-                  <tr className="border-b border-line text-fog">
+                  <tr className="border-b border-line text-muted">
                     <th className="px-3 py-2 text-left font-medium">Couleur</th>
                     {sizes.map((s) => (
                       <th key={s} className="px-2 py-2 font-medium">
@@ -291,7 +291,7 @@ export function ProductForm({ product }: { product?: Product }) {
                   {colors.map((c) => (
                     <tr key={c.uid}>
                       <th scope="row" className="whitespace-nowrap px-3 py-2 text-left font-normal">
-                        <span className="mr-2 inline-block h-3 w-3 rounded-full border border-white/30 align-middle" style={{ backgroundColor: c.hex }} />
+                        <span className="mr-2 inline-block h-3 w-3 rounded-full border border-black/30 align-middle" style={{ backgroundColor: c.hex }} />
                         {c.name || "Sans nom"}
                       </th>
                       {sizes.map((s) => (
@@ -314,7 +314,7 @@ export function ProductForm({ product }: { product?: Product }) {
         )}
       </Section>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-ink/95 px-5 py-3 backdrop-blur md:left-60 md:px-10">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 px-5 py-3 backdrop-blur md:left-60 md:px-10">
         <div className="flex flex-wrap items-center justify-end gap-3">
           {product && <DeleteProductButton id={product.id} name={product.name} redirectTo="/admin/produits" />}
           <button type="submit" disabled={pending} className="btn btn-primary min-h-11">
@@ -342,7 +342,7 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   return (
     <section className="border-t border-line pt-8">
       <h2 className="text-lg font-semibold">{title}</h2>
-      {hint && <p className="mt-1 max-w-2xl text-sm text-fog">{hint}</p>}
+      {hint && <p className="mt-1 max-w-2xl text-sm text-muted">{hint}</p>}
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -353,7 +353,7 @@ function Field({ label, hint, error, children }: { label: string; hint?: string;
     <label className="block">
       <span className="mb-2 block text-sm font-medium">{label}</span>
       {children}
-      {hint && !error && <span className="mt-1.5 block text-xs text-smoke">{hint}</span>}
+      {hint && !error && <span className="mt-1.5 block text-xs text-faint">{hint}</span>}
       {error && <span className="mt-1.5 block text-sm text-danger">{error}</span>}
     </label>
   );

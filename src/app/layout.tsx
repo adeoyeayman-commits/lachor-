@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Archivo_Black } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { SITE_URL } from "@/lib/env";
 import "./globals.css";
 
-const archivo = Archivo({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-archivo",
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const archivoBlack = Archivo_Black({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-archivo-black",
+  variable: "--font-montserrat",
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -24,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s — LACHOR",
   },
   description:
-    "LACHOR, streetwear premium né au Bénin. La discipline avant les excuses. DROP 01 le 11.12.2026. Paiement à la livraison.",
+    "LACHOR Bénin, streetwear premium. La discipline avant les excuses. DROP 01 le 11.12.2026. Paiement à la livraison.",
   applicationName: "LACHOR",
   openGraph: {
     type: "website",
@@ -39,16 +32,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${archivo.variable} ${archivoBlack.variable}`}>
-      <body className="min-h-dvh bg-ink text-paper">{children}</body>
+    <html lang="fr" className={montserrat.variable}>
+      <body className="min-h-dvh bg-bg text-fg">{children}</body>
     </html>
   );
 }

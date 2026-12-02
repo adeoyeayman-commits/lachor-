@@ -27,12 +27,12 @@ export function AddedToast() {
   return (
     <div
       role="status"
-      className="fixed inset-x-3 bottom-3 z-50 border border-line bg-ink p-4 shadow-[0_20px_60px_rgba(0,0,0,0.8)] md:inset-x-auto md:right-6 md:bottom-6 md:w-[380px]"
+      className="fixed inset-x-3 bottom-3 z-50 border border-line bg-bg p-4 shadow-[0_20px_60px_rgba(0,0,0,0.12)] md:inset-x-auto md:right-6 md:bottom-6 md:w-[380px]"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-semibold">Ajouté au panier</p>
-          <p className="mt-1 text-sm text-fog">
+          <p className="mt-1 text-sm text-muted">
             {lastAdded.name}, {lastAdded.color}, taille {lastAdded.size} × {lastAdded.quantity}
           </p>
         </div>
@@ -40,7 +40,7 @@ export function AddedToast() {
           type="button"
           onClick={dismissLastAdded}
           aria-label="Fermer"
-          className="-m-2 flex h-10 w-10 items-center justify-center text-fog hover:text-paper"
+          className="-m-2 flex h-10 w-10 items-center justify-center text-muted hover:text-fg"
         >
           <CloseIcon className="h-5 w-5" />
         </button>

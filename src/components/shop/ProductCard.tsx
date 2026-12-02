@@ -33,24 +33,24 @@ export function ProductCard({ product, initialColor, priority }: Props) {
           className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
         {(soldOut || colorSoldOut) && (
-          <span className="absolute left-3 top-3 bg-ink px-2 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em]">
+          <span className="label absolute left-3 top-3 bg-bg px-2 py-1">
             Épuisé
           </span>
         )}
       </Link>
 
-      <div className="mt-4 flex flex-1 flex-col gap-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h3 className="text-[0.95rem] font-semibold uppercase tracking-[0.06em]">
-            <Link href={href} className="hover:text-fog">
+      <div className="mt-5 flex flex-1 flex-col items-center gap-3 text-center">
+        <div>
+          <h3 className="title-sm">
+            <Link href={href} className="hover:text-muted">
               {product.name}
             </Link>
           </h3>
-          <p className="text-sm text-fog">{formatPrice(product.price)}</p>
+          <p className="mt-1 text-sm text-muted">{formatPrice(product.price)}</p>
         </div>
 
         {product.colors.length > 0 && (
-          <div className="flex items-center gap-1" role="group" aria-label={`Couleurs de ${product.name}`}>
+          <div className="flex items-center justify-center gap-1" role="group" aria-label={`Couleurs de ${product.name}`}>
             {product.colors.map((c) => (
               <button
                 key={c.name}
@@ -64,18 +64,18 @@ export function ProductCard({ product, initialColor, priority }: Props) {
                 <span
                   className={cn(
                     "block h-4 w-4 rounded-full border transition-[box-shadow]",
-                    c.hex.toLowerCase() === "#000000" || c.hex.toLowerCase() === "#000" ? "border-white/40" : "border-white/15",
-                    color === c.name && "ring-1 ring-paper ring-offset-2 ring-offset-ink",
+                    c.hex.toLowerCase() === "#ffffff" || c.hex.toLowerCase() === "#fff" ? "border-black/30" : "border-black/10",
+                    color === c.name && "ring-1 ring-fg ring-offset-2 ring-offset-bg",
                   )}
                   style={{ backgroundColor: c.hex }}
                 />
               </button>
             ))}
-            <span className="ml-1 text-xs text-smoke">{color}</span>
+            {product.colors.length > 1 && <span className="ml-1 text-xs text-faint">{color}</span>}
           </div>
         )}
 
-        <Link href={href} className="btn btn-ghost mt-auto min-h-11 w-full px-3 text-[0.72rem]">
+        <Link href={href} className="btn btn-ghost mt-auto min-h-11 w-full whitespace-nowrap px-2 text-[0.62rem] tracking-[0.16em] sm:text-[0.7rem] sm:tracking-[0.26em]">
           Voir le produit
         </Link>
       </div>

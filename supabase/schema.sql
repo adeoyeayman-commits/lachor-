@@ -590,3 +590,48 @@ grant execute on function public.get_order_by_token(text, uuid) to anon, authent
 -- ⚠️ Enregistrez votre secret (la MÊME valeur que ORDER_SERVER_SECRET), puis exécutez :
 -- insert into private.config (key, value) values ('server_secret', 'VOTRE_SECRET_DE_64_CARACTERES')
 -- on conflict (key) do update set value = excluded.value;
+
+-- ---------------------------------------------------------------------
+-- Texte « Notre histoire » et messages du formulaire de contact
+-- ---------------------------------------------------------------------
+alter table public.settings add column if not exists history_text text not null default '';
+
+create table if not exists public.contact_messages (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null check (char_length(name) between 2 and 100),
+  phone      text,
+  email      text,
+  message    text not null check (char_length(message) between 5 and 3000),
+  handled    boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists contact_messages_created_idx on public.contact_messages (created_at desc);
+
+alter table public.contact_messages enable row level security;
+
+drop policy if exists "contact_admin_read" on public.contact_messages;
+create policy "contact_admin_read" on public.contact_messages
+  for select to authenticated using (public.is_admin());
+drop policy if exists "contact_admin_update" on public.contact_messages;
+create policy "contact_admin_update" on public.contact_messages
+  for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "contact_admin_delete" on public.contact_messages;
+create policy "contact_admin_delete" on public.contact_messages
+  for delete to authenticated using (public.is_admin());
+
+create or replace function public.submit_contact_secure(p_secret text, p_name text, p_phone text, p_email text, p_message text)
+returns void language plpgsql security definer set search_path = public as $$
+declare v_recent int;
+begin
+  perform private.check_server_secret(p_secret);
+  select count(*) into v_recent from public.contact_messages
+   where created_at > now() - interval '1 hour'
+     and ((nullif(p_phone, '') is not null and phone = p_phone) or (nullif(p_email, '') is not null and email = p_email));
+  if v_recent >= 5 then
+    raise exception 'TOO_MANY_MESSAGES' using errcode = 'P0001';
+  end if;
+  insert into public.contact_messages (name, phone, email, message)
+  values (btrim(p_name), nullif(btrim(coalesce(p_phone, '')), ''), nullif(lower(btrim(coalesce(p_email, ''))), ''), btrim(p_message));
+end $$;
+revoke all on function public.submit_contact_secure(text, text, text, text, text) from public;
+grant execute on function public.submit_contact_secure(text, text, text, text, text) to anon, authenticated, service_role;
