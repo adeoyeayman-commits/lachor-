@@ -3,26 +3,38 @@
 import { useEffect, useRef, useState } from "react";
 
 const FILMS = {
-  landscape: { src: "/videos/lachor-horizontal.mp4", poster: "/videos/lachor-horizontal.jpg" },
-  portrait: { src: "/videos/lachor-vertical.mp4", poster: "/videos/lachor-vertical.jpg" },
+  landscape: {
+    src: "/videos/lachor-horizontal.mp4",
+    poster: "/videos/lachor-horizontal.jpg",
+    // Version image animée : se lit même quand le téléphone bloque la vidéo (mode économie d'énergie)
+    still: "/videos/lachor-horizontal.webp",
+  },
+  portrait: {
+    src: "/videos/lachor-vertical.mp4",
+    poster: "/videos/lachor-vertical.jpg",
+    still: "/videos/lachor-vertical.webp",
+  },
 };
+
+const LABEL =
+  "Film de présentation : l’emblème LACHOR, le slogan Consistency over excuses, le défilé du Consistency Tee noir et blanc, puis l’annonce du Drop 01 le 11.12.2026 à 15 000 FCFA, paiement à la livraison.";
 
 /**
  * Film de marque en pleine largeur : version verticale sur téléphone, horizontale ailleurs.
- * Muet, en boucle, joué seulement quand il est à l'écran. Bouton pause toujours disponible ;
- * avec « réduire les animations », il ne démarre pas tout seul.
+ * Démarre tout seul dès qu'il arrive à l'écran (muet, en boucle), sans appui sur « lecture ».
+ * Si le téléphone refuse la lecture automatique, une version image animée prend le relais.
+ * Bouton pause toujours disponible.
  */
 export function BrandFilm() {
-  const ref = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [orientation, setOrientation] = useState<"landscape" | "portrait" | null>(null);
+  const [fallback, setFallback] = useState(false);
   const [playing, setPlaying] = useState(false);
   const userPaused = useRef(false);
-  const reduced = useRef(false);
 
-  // Choix de la version selon l'écran (et si l'orientation change)
+  // Version selon l'écran (et si l'orientation change)
   useEffect(() => {
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    userPaused.current = reduced.current;
     const mq = window.matchMedia("(orientation: portrait) and (max-width: 900px)");
     const pick = () => setOrientation(mq.matches ? "portrait" : "landscape");
     pick();
@@ -30,23 +42,69 @@ export function BrandFilm() {
     return () => mq.removeEventListener("change", pick);
   }, []);
 
-  // Lecture uniquement à l'écran (économise batterie et données)
+  // Lecture automatique à l'arrivée sur la section, pause quand elle sort de l'écran
   useEffect(() => {
-    const v = ref.current;
-    if (!v || !orientation) return;
-    const io = new IntersectionObserver(
+    const section = sectionRef.current;
+    const v = videoRef.current;
+    if (!section || !v || !orientation || fallback) return;
+
+    // Indispensable pour la lecture automatique sur iPhone
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+
+    let watchdog = 0;
+    const tryPlay = () => {
+      if (userPaused.current) return;
+      v.play().catch((err: DOMException) => {
+        if (err?.name === "NotAllowedError") setFallback(true);
+      });
+      // Certains téléphones ne refusent pas mais ne lancent rien : on vérifie
+      window.clearTimeout(watchdog);
+      watchdog = window.setTimeout(() => {
+        if (!userPaused.current && v.paused && v.currentTime === 0 && v.readyState >= 2) setFallback(true);
+      }, 2500);
+    };
+
+    // Préchargement un peu avant l'arrivée, pour que le film démarre instantanément
+    const near = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !userPaused.current) v.play().catch(() => {});
-        else v.pause();
+        if (e.isIntersecting && v.preload !== "auto") {
+          v.preload = "auto";
+          v.load();
+        }
       },
-      { threshold: 0.25 },
+      { rootMargin: "800px 0px" },
     );
-    io.observe(v);
-    return () => io.disconnect();
-  }, [orientation]);
+    const visible = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) tryPlay();
+        else {
+          window.clearTimeout(watchdog);
+          v.pause();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    near.observe(section);
+    visible.observe(section);
+    return () => {
+      near.disconnect();
+      visible.disconnect();
+      window.clearTimeout(watchdog);
+    };
+  }, [orientation, fallback]);
+
+  const film = FILMS[orientation ?? "landscape"];
 
   const toggle = () => {
-    const v = ref.current;
+    if (fallback) {
+      userPaused.current = !userPaused.current;
+      setPlaying(!userPaused.current);
+      return;
+    }
+    const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
       userPaused.current = false;
@@ -57,19 +115,22 @@ export function BrandFilm() {
     }
   };
 
-  const film = FILMS[orientation ?? "landscape"];
+  useEffect(() => {
+    if (fallback) setPlaying(!userPaused.current);
+  }, [fallback]);
 
   return (
     <section
+      ref={sectionRef}
       data-fx-skip
       aria-label="Film LACHOR — Drop 01"
       className={`relative max-h-[100svh] w-full overflow-hidden bg-night ${
         orientation === "portrait" ? "aspect-[9/16]" : orientation === "landscape" ? "aspect-video" : "aspect-[9/16] md:aspect-video"
       }`}
     >
-      {orientation && (
+      {orientation && !fallback && (
         <video
-          ref={ref}
+          ref={videoRef}
           key={film.src}
           src={film.src}
           poster={film.poster}
@@ -80,7 +141,15 @@ export function BrandFilm() {
           disablePictureInPicture
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          aria-label="Film de présentation : l’emblème LACHOR, le slogan Consistency over excuses, le défilé du Consistency Tee noir et blanc, puis l’annonce du Drop 01 le 11.12.2026 à 15 000 FCFA, paiement à la livraison."
+          aria-label={LABEL}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+      {orientation && fallback && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={playing ? film.still : film.poster}
+          alt={LABEL}
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}
