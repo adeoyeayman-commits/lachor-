@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Emblem } from "@/components/brand/Emblem";
+import { Emblem3D } from "./Emblem3D";
 import { formatDropDate } from "@/lib/format";
 import type { Settings } from "@/lib/types";
 import { Countdown } from "./Countdown";
@@ -12,7 +12,7 @@ export function Hero({ settings }: { settings: Settings }) {
   const lines = words.length > 2 ? [words.slice(0, 1).join(" "), words.slice(1).join(" ")] : [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
 
   return (
-    <section aria-label="Lancement" className="grain relative flex min-h-[78svh] items-center justify-center overflow-hidden bg-night text-white">
+    <section aria-label="Lancement" className="grain relative flex min-h-[82svh] touch-pan-y items-center justify-center overflow-hidden bg-night text-white">
       {settings.hero_image_url ? (
         <>
           <Image
@@ -34,7 +34,7 @@ export function Hero({ settings }: { settings: Settings }) {
       )}
 
       <div className="relative flex flex-col items-center px-5 py-20 text-center">
-        <Emblem title={`Emblème ${settings.brand_name}`} className="animate-emblem h-[clamp(64px,11svh,104px)] w-auto text-white" />
+        <Emblem3D title={`Emblème ${settings.brand_name}`} className="animate-emblem aspect-square h-[clamp(96px,17svh,170px)]" />
 
         <h1 className="animate-fade-up mt-10 font-light uppercase leading-[1.25] tracking-[0.3em] [margin-right:-0.3em] text-[clamp(1.55rem,5.2vw,3.6rem)]">
           {lines.map((l, i) => (

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Emblem } from "@/components/brand/Emblem";
 import { PageHeading } from "@/components/shop/PageHeading";
+import { Reveal } from "@/components/shop/Reveal";
+import { TiltCard } from "@/components/shop/TiltCard";
 import { getSettings } from "@/lib/data";
 import { formatDropDate } from "@/lib/format";
 
@@ -41,9 +43,15 @@ export default async function AboutPage() {
           <p className="label mt-10 text-forest">{settings.slogan}</p>
         </div>
 
-        <div className="grain relative flex aspect-square items-center justify-center bg-[radial-gradient(80%_80%_at_50%_40%,#14583d_0%,#0b3d2a_45%,#062419_100%)]">
-          <Emblem title={`Emblème ${settings.brand_name}`} className="relative h-[42%] w-auto text-white" />
-        </div>
+        <TiltCard max={12}>
+          <div className="grain relative flex aspect-square items-center justify-center bg-[radial-gradient(80%_80%_at_50%_40%,#14583d_0%,#0b3d2a_45%,#062419_100%)] [transform-style:preserve-3d]">
+            <Emblem
+              title={`Emblème ${settings.brand_name}`}
+              className="relative h-[42%] w-auto text-white drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+              style={{ transform: "translateZ(60px)" }}
+            />
+          </div>
+        </TiltCard>
       </section>
 
       <section aria-labelledby="h-values" className="mt-24 border-t border-line pt-20 md:mt-32 md:pt-28">
@@ -51,11 +59,11 @@ export default async function AboutPage() {
           Ce que chaque pièce représente
         </h2>
         <dl className="mt-14 grid gap-12 text-center sm:grid-cols-2 lg:grid-cols-4">
-          {VALUES.map((v) => (
-            <div key={v.title}>
+          {VALUES.map((v, i) => (
+            <Reveal key={v.title} delay={i * 120}>
               <dt className="title-sm text-forest">{v.title}</dt>
               <dd className="mx-auto mt-3 max-w-[26ch] text-sm leading-relaxed text-muted">{v.text}</dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </section>

@@ -86,7 +86,9 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
       if (d > n - 1.5 && n > 2) d -= n; // le look précédent sort par la droite
       const sl = slotAt(slots, d);
       const elW = el.offsetWidth;
-      el.style.transform = `translate3d(${sl.x * w - elW / 2}px,0,0) scale(${sl.s})`;
+      // Les mannequins du fond pivotent légèrement vers le centre : effet de profondeur
+      const turn = Math.max(-1, Math.min(4, d)) * (desktop ? 7 : 5);
+      el.style.transform = `translate3d(${sl.x * w - elW / 2}px,0,0) rotateY(${turn.toFixed(2)}deg) scale(${sl.s})`;
       el.style.opacity = sl.o.toFixed(3);
       el.style.zIndex = String(Math.round(100 - Math.abs(d) * 10));
       el.style.filter = desktop && sl.blur > 0.2 ? `blur(${sl.blur.toFixed(1)}px)` : "none";
@@ -203,7 +205,7 @@ export function Runway({ looks }: { looks: RunwayLook[] }) {
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
-          className="relative h-[clamp(420px,68svh,720px)] cursor-grab touch-pan-y select-none overflow-hidden outline-offset-4 active:cursor-grabbing"
+          className="relative h-[clamp(420px,68svh,720px)] cursor-grab touch-pan-y select-none overflow-hidden outline-offset-4 [perspective:1400px] [perspective-origin:62%_70%] active:cursor-grabbing"
         >
           {/* Lumière et sol */}
           <div

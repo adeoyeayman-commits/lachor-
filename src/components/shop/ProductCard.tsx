@@ -6,6 +6,7 @@ import { cn, formatPrice } from "@/lib/format";
 import { imageForColor, stockForColor, totalStock } from "@/lib/product-utils";
 import type { Product } from "@/lib/types";
 import { ProductImage } from "./ProductImage";
+import { TiltCard } from "./TiltCard";
 
 type Props = {
   product: Product;
@@ -24,13 +25,14 @@ export function ProductCard({ product, initialColor, priority }: Props) {
 
   return (
     <article className="group flex flex-col">
+      <TiltCard>
       <Link href={href} className="relative block aspect-square overflow-hidden bg-surface" tabIndex={-1} aria-hidden="true">
         <ProductImage
           src={imageForColor(product, color)}
           alt=""
           priority={priority}
           sizes="(min-width: 1024px) 30vw, 50vw"
-          className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="transition-transform duration-700 ease-out "
         />
         {(soldOut || colorSoldOut) && (
           <span className="label absolute left-3 top-3 bg-bg px-2 py-1">
@@ -38,6 +40,7 @@ export function ProductCard({ product, initialColor, priority }: Props) {
           </span>
         )}
       </Link>
+      </TiltCard>
 
       <div className="mt-5 flex flex-1 flex-col items-center gap-3 text-center">
         <div>
